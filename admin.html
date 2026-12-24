@@ -4,6 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aura Velle Holidays — Admin Control Room</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -818,7 +820,19 @@ const PAGES = {
         <button type="submit" class="btn btn-primary" id="saveStoryBtn">Save Travel Story</button>
       </form>`;
 
+    const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+    const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+    const validateImageFile = file => {
+      if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+        throw new Error('Only JPG, PNG, and WEBP image uploads are allowed.');
+      }
+      if (file.size > MAX_UPLOAD_BYTES) {
+        throw new Error('Image size must be 5 MB or less.');
+      }
+    };
+
     const uploadMedia = async (bucket, file) => {
+      validateImageFile(file);
       const path = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
       const { error } = await sb.storage.from(bucket).upload(path, file, { upsert: true });
       if (error) { notify(error.message, true); throw error; }
@@ -947,6 +961,12 @@ const PAGES = {
         let bg = pf.background_image.value.trim();
         const f = $('#popBgFile').files[0];
         if (f) {
+          if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type)) {
+            throw new Error('Only JPG, PNG, and WEBP image uploads are allowed.');
+          }
+          if (f.size > 5 * 1024 * 1024) {
+            throw new Error('Image size must be 5 MB or less.');
+          }
           const path = `${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
           const { error } = await sb.storage.from('popup-media').upload(path, f, { upsert: true });
           if (error) { notify(error.message, true); throw error; }
@@ -1076,8 +1096,15 @@ async function initAdmin() {
   renderPage('Dashboard Overview');
 }
 
+let adminFailedLogins = 0;
+let adminLoginLockedUntil = 0;
+
 $('#loginForm').onsubmit = async ev => {
   ev.preventDefault();
+  if (Date.now() < adminLoginLockedUntil) {
+    const secs = Math.ceil((adminLoginLockedUntil - Date.now()) / 1000);
+    return alert(`Too many failed attempts. Please wait ${secs}s before trying again.`);
+  }
   const btn = $('#admLoginBtn');
   btn.disabled = true; btn.textContent = 'Signing in…';
   const { error } = await sb.auth.signInWithPassword({
@@ -1085,7 +1112,15 @@ $('#loginForm').onsubmit = async ev => {
     password: $('#admPass').value
   });
   btn.disabled = false; btn.textContent = 'Sign In to Dashboard';
-  if (error) return alert(error.message);
+  if (error) {
+    adminFailedLogins += 1;
+    if (adminFailedLogins >= 5) {
+      adminLoginLockedUntil = Date.now() + 30000;
+      adminFailedLogins = 0;
+    }
+    return alert(error.message);
+  }
+  adminFailedLogins = 0;
   await sb.rpc('record_login', { p_event_type: 'login' });
   initAdmin();
 };
