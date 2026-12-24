@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Velle Holidays | Travel Beyond Destinations</title>
+  <meta name="description"
+    content="Aura Velle Holidays — handcrafted Char Dham Yatra, Do Dham Yatra, Deoria Tall & Tungnath Treks, and Nainital Gateway packages across Uttarakhand.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --navy: #0F1C3A;
+      --navy-2: #1B2E56;
+      --navy-soft: #28407a;
+      --gold: #C9972E;
+      --gold-light: #E7C273;
+      --ivory: #FBF7EE;
+      --card: #FFFFFF;
+      --maroon: #7C3626;
+      --ink: #1D1B18;
+      --mist: #5E6578;
+      --line: rgba(15, 28, 58, 0.13);
+      --shadow: 0 20px 45px -20px rgba(15, 28, 58, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--navy);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    section { padding: 100px 6vw; position: relative; }
+
+    .eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 12.5px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+    .section-head h2 { font-size: clamp(32px, 4vw, 48px); }
+    .section-head p { color: var(--mist); margin-top: 14px; font-size: 16px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 2px;
+      font-family: 'Jost', sans-serif;
+      font-size: 13.5px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all .3s ease;
+      white-space: nowrap;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      border-color: rgba(255, 255, 255, .75);
+      color: #fff;
+      background: rgba(255, 255, 255, .1);
+      backdrop-filter: blur(4px);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, .25); border-color: #fff; transform: translateY(-2px); }
+    .btn-navy { background: var(--navy); color: var(--ivory); }
+    .btn-navy:hover { background: var(--navy-2); transform: translateY(-2px); }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-whatsapp:hover { background: #1ebe5a; transform: translateY(-2px); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 10px auto 0;
+      max-width: 340px;
+    }
+    .divider .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .divider svg { flex-shrink: 0; }
+
+    /* HEADER */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 5vw;
+      transition: all .35s ease;
+      background: transparent;
+    }
+    .site-header.scrolled {
+      background: rgba(251, 247, 238, .96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 24px rgba(15, 28, 58, .1);
+      padding: 8px 5vw;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 52px; width: 52px; object-fit: contain; transition: height .3s ease; }
+    .site-header.scrolled .brand img { height: 42px; }
+    .brand-text { line-height: 1.1; }
+    .brand-text .n1 { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 20px; letter-spacing: .03em; color: var(--navy); }
+    .brand-text .n2 { font-size: 9.5px; letter-spacing: .24em; color: var(--gold); text-transform: uppercase; font-weight: 600; }
+    .site-header:not(.scrolled) .brand-text .n1 { color: #fff; }
+
+    nav.main-nav { display: flex; align-items: center; gap: 28px; }
+    nav.main-nav a {
+      font-size: 13px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--navy);
+      position: relative;
+      padding: 4px 0;
+    }
+    .site-header:not(.scrolled) nav.main-nav a { color: #fff; }
+    nav.main-nav a::after {
+      content: ""; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+      background: var(--gold); transition: width .3s ease;
+    }
+    nav.main-nav a:hover::after { width: 100%; }
+
+    .nav-cta { display: flex; align-items: center; gap: 14px; }
+    .login-btn-circle {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .3s ease; padding: 0; flex-shrink: 0;
+      font-family: 'Jost', sans-serif; font-weight: 600; font-size: 15px;
+      text-transform: uppercase; backdrop-filter: blur(4px);
+    }
+    .login-btn-circle:hover { border-color: var(--gold-light); background: rgba(201, 151, 46, 0.25); color: var(--gold-light); transform: translateY(-1px); }
+    .site-header.scrolled .login-btn-circle { border-color: var(--navy); color: var(--navy); background: rgba(15, 28, 58, 0.05); }
+    .site-header.scrolled .login-btn-circle:hover { border-color: var(--gold); background: var(--gold); color: var(--navy); }
+    .login-btn-circle.logged-in { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+    /* Auth Modal */
+    .auth-modal { max-width: 460px; padding: 36px 32px; }
+    .auth-tabs { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 24px; gap: 4px; }
+    .auth-tab {
+      flex: 1; background: none; border: none; border-bottom: 2px solid transparent;
+      padding: 10px 8px 12px; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--mist); cursor: pointer; transition: all .25s ease;
+    }
+    .auth-tab.active { color: var(--navy); border-bottom-color: var(--gold); }
+    .auth-form .form-field { margin-bottom: 16px; }
+    .auth-form .btn { width: 100%; justify-content: center; margin-top: 6px; }
+    .auth-password-wrap { position: relative; }
+    .auth-password-wrap input { padding-right: 44px; }
+    .auth-pw-toggle {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--mist); cursor: pointer; padding: 4px; display: flex; align-items: center;
+    }
+    .auth-pw-toggle:hover { color: var(--navy); }
+    .auth-status { font-size: 13px; color: #c0392b; margin: -4px 0 12px; display: none; }
+    .auth-status.show { display: block; }
+    .auth-status.success { color: #1e7e34; }
+    .auth-profile { text-align: center; padding: 10px 0 4px; }
+    .auth-avatar {
+      width: 68px; height: 68px; border-radius: 50%; background: var(--gold); color: var(--navy);
+      font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .auth-profile h3 { font-size: 26px; margin-bottom: 4px; }
+    .auth-profile p { color: var(--mist); font-size: 14px; margin: 0 0 16px; }
+    .auth-profile .btn { width: 100%; justify-content: center; }
+    .auth-note { font-size: 12px; color: var(--mist); text-align: center; margin: 14px 0 0; }
+    .my-bookings-box { text-align: left; margin: 14px 0 20px; border-top: 1px solid var(--line); padding-top: 14px; max-height: 190px; overflow-y: auto; }
+    .my-booking-item { padding: 8px 10px; background: var(--ivory); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 8px; font-size: 12.5px; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; z-index: 600; }
+    .hamburger span { width: 26px; height: 2px; background: var(--navy); transition: all .3s ease; }
+    .site-header:not(.scrolled) .hamburger span { background: #fff; }
+
+    /* HERO */
+    .hero { height: 100vh; min-height: 640px; display: flex; align-items: flex-end; padding: 0; overflow: hidden; position: relative; }
+    .hero-slider { position: absolute; inset: 0; z-index: 1; }
+    .hero-slide {
+      position: absolute; inset: 0; opacity: 0;
+      transition: opacity 1.2s ease-in-out, transform 8s ease-out;
+      transform: scale(1.05); background-size: cover; background-position: center;
+    }
+    .hero-slide.active { opacity: 1; transform: scale(1); }
+
+    @media (min-width: 761px) {
+      .hero-slide-1 { background-image: url('photo1.jpg'), url('char_dham.jpg'); }
+      .hero-slide-2 { background-image: url('photo.jpg'), url('do _dham.jpg'); }
+      .hero-slide-3 { background-image: url('photo3.jpg'), url('chandrashila-top-view.jpg'); }
+      .hero-slide-4 { background-image: url('photo4.jpg'), url('kartik-swami-temple-1.jpg'); }
+      .hero-slide-5 { background-image: url('photo5.jpg'), url('nanital_gateway.jpg'); }
+    }
+    @media (max-width: 760px) {
+      .hero-slide-1 { background-image: url('mobile-hero-1.jpg'); }
+      .hero-slide-2 { background-image: url('mobile-hero-2.jpg'); }
+      .hero-slide-3 { background-image: url('mobile-hero-3.jpg'); }
+      .hero-slide-4 { background-image: url('mobile-hero-4.jpg'); }
+      .hero-slide-5, .slider-dot[data-slide="4"] { display: none; }
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(15, 28, 58, 0.4) 0%, rgba(15, 28, 58, 0.65) 60%, rgba(15, 28, 58, 0.95) 100%);
+      z-index: 2;
+    }
+    .hero-content { position: relative; z-index: 3; padding: 0 6vw 90px; max-width: 880px; color: #fff; }
+    .hero-content .eyebrow { color: var(--gold-light); }
+    .hero-content h1 { color: #fff; font-size: clamp(40px, 6.4vw, 84px); line-height: 1.02; font-weight: 600; }
+    .hero-content h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-content p { max-width: 540px; margin: 22px 0 34px; font-size: 17px; color: rgba(255, 255, 255, .9); }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .hero-actions .btn { border-radius: 999px; }
+
+    .slider-dots { position: absolute; bottom: 34px; left: 6vw; z-index: 4; display: flex; gap: 10px; }
+    .slider-dot {
+      width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--gold-light);
+      background: transparent; cursor: pointer; transition: all .3s ease; padding: 0;
+    }
+    .slider-dot.active { background: var(--gold); width: 32px; border-radius: 10px; }
+
+    .scroll-cue {
+      position: absolute; right: 6vw; bottom: 34px; z-index: 4; color: #fff;
+      font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: .8;
+    }
+    .scroll-cue .stick { width: 1px; height: 46px; background: linear-gradient(180deg, #fff, transparent); animation: stick 2s ease-in-out infinite; }
+    @keyframes stick {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* PACKAGES */
+    .packages { background: #fff; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; max-width: 1300px; margin: 0 auto; }
+    .pkg-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+      display: flex; flex-direction: column; transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .pkg-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+    .pkg-img { position: relative; height: 220px; overflow: hidden; }
+    .pkg-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .pkg-card:hover .pkg-img img { transform: scale(1.08); }
+    .pkg-tag {
+      position: absolute; top: 14px; left: 14px; background: var(--navy); color: var(--gold-light);
+      font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; padding: 6px 12px; font-weight: 600; z-index: 2;
+    }
+    .pkg-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .pkg-body h3 { font-size: 22px; margin-bottom: 6px; line-height: 1.25; }
+    .pkg-dur { font-size: 12.5px; color: var(--gold); letter-spacing: .06em; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+    .pkg-sub-images { display: flex; gap: 6px; margin-bottom: 14px; }
+    .pkg-sub-images img { width: 33.33%; height: 52px; object-fit: cover; border-radius: 2px; border: 1px solid var(--line); transition: transform .2s ease; }
+    .pkg-sub-images img:hover { transform: scale(1.05); }
+    .pkg-body ul { margin: 0 0 18px; padding: 0; list-style: none; }
+    .pkg-body ul li { font-size: 13.5px; color: var(--mist); padding-left: 16px; position: relative; margin-bottom: 6px; }
+    .pkg-body ul li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+    .pkg-actions { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+    .pkg-actions .btn { justify-content: center; width: 100%; font-size: 12px; padding: 12px 20px; }
+
+    /* REELS SECTION */
+    .reels-section { background: var(--navy); color: #fff; padding: 95px 6vw; position: relative; overflow: hidden; }
+    .reels-section .section-head h2 { color: #fff; }
+    .reels-section .section-head p { color: rgba(255, 255, 255, .7); }
+    .reels-wrapper { position: relative; max-width: 1340px; margin: 0 auto; }
+    .reels-track {
+      display: flex; gap: 22px; overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory;
+      padding: 15px 5px 30px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--gold) rgba(255, 255, 255, 0.1);
+    }
+    .reels-track::-webkit-scrollbar { height: 6px; }
+    .reels-track::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+    .reel-card {
+      flex: 0 0 270px; height: 480px; border-radius: 14px; overflow: hidden; position: relative;
+      scroll-snap-align: start; background: #000; border: 1px solid rgba(201, 151, 46, 0.4);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55); transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; user-select: none;
+    }
+    .reel-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 20px 45px rgba(201, 151, 46, 0.3); }
+    .reel-card video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+    .reel-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, transparent 40%, rgba(15, 28, 58, 0.9) 100%);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 16px; pointer-events: none;
+    }
+    .reel-header { display: flex; justify-content: space-between; align-items: center; pointer-events: auto; }
+    .reel-badge {
+      background: rgba(15, 28, 58, 0.85); backdrop-filter: blur(8px); color: var(--gold-light);
+      font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px;
+      border-radius: 20px; border: 1px solid rgba(201, 151, 46, 0.4); font-weight: 600;
+    }
+    .reel-mute-btn {
+      background: rgba(0, 0, 0, 0.65); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff;
+      width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .25s ease; font-size: 15px;
+    }
+    .reel-mute-btn:hover { background: var(--gold); color: var(--navy); }
+    .reel-play-btn {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 62px; height: 62px; border-radius: 50%; background: rgba(201, 151, 46, 0.92); color: var(--navy);
+      border: 2px solid #fff; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .3s ease; box-shadow: 0 0 24px rgba(201, 151, 46, 0.65);
+      z-index: 5; pointer-events: auto; font-size: 20px;
+    }
+    .reel-card.playing .reel-play-btn { opacity: 0; pointer-events: none; }
+    .reel-card.playing:hover .reel-play-btn { opacity: 0.9; pointer-events: auto; }
+    .reel-footer { pointer-events: auto; }
+    .reel-footer h4 { color: #fff; font-size: 17px; margin-bottom: 4px; line-height: 1.2; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); }
+    .reel-footer p { color: var(--gold-light); font-size: 12px; margin: 0; opacity: .9; }
+    .reels-nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(15, 28, 58, 0.92); color: var(--gold-light); border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;
+      transition: all .3s ease; font-size: 22px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+    .reels-nav-btn:hover { background: var(--gold); color: var(--navy); }
+    .reels-nav-prev { left: -22px; }
+    .reels-nav-next { right: -22px; }
+
+    /* REVIEWS */
+    .reviews { background: #0A1428; color: #fff; padding-top: 70px; }
+    .reviews .section-head h2 { color: #fff; }
+    .reviews .section-head p { color: rgba(255, 255, 255, .65); }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1180px; margin: 0 auto; }
+    .review-card { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); padding: 30px; border-radius: 4px; }
+    .stars { color: var(--gold); letter-spacing: 2px; margin-bottom: 14px; font-size: 15px; }
+    .review-card p { font-size: 14.5px; color: rgba(255, 255, 255, .82); margin-bottom: 20px; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer .avatar {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 17px;
+    }
+    .reviewer b { display: block; font-size: 14px; }
+    .reviewer span { font-size: 12px; color: var(--gold-light); }
+    .review-note { text-align: center; color: rgba(255, 255, 255, .45); font-size: 12.5px; margin-top: 30px; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 20, 35, .72); z-index: 1000;
+      display: none; align-items: flex-start; justify-content: center; padding: 60px 20px; overflow-y: auto;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal { background: #fff; max-width: 780px; width: 100%; border-radius: 4px; position: relative; padding: 44px; animation: pop .3s ease; }
+    @keyframes pop { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-close { position: absolute; top: 18px; right: 22px; font-size: 26px; cursor: pointer; color: var(--mist); background: none; border: none; line-height: 1; }
+    .modal h3 { font-size: 30px; margin-bottom: 4px; }
+    .modal .pkg-dur { margin-bottom: 20px; }
+    .modal-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 34px; margin-top: 22px; }
+    .itin-day { display: flex; gap: 14px; margin-bottom: 16px; }
+    .itin-day .d { font-family: 'Cormorant Garamond', serif; font-weight: 700; color: var(--gold); font-size: 18px; min-width: 58px; }
+    .itin-day p { margin: 0; font-size: 14px; color: var(--mist); }
+    .inc-exc h4 { font-size: 15px; margin-bottom: 10px; color: var(--navy); }
+    .inc-exc ul { list-style: none; padding: 0; margin: 0 0 20px; }
+    .inc-exc li { font-size: 13.5px; color: var(--mist); margin-bottom: 7px; padding-left: 20px; position: relative; }
+    .inc-exc li.yes::before { content: "✓"; position: absolute; left: 0; color: #2f8f57; font-weight: 700; }
+    .inc-exc li.no::before { content: "✕"; position: absolute; left: 0; color: #b3463b; font-weight: 700; }
+    .modal-price { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+    /* LIGHTBOX */
+    .lightbox { position: fixed; inset: 0; background: rgba(10, 14, 25, .92); display: none; align-items: center; justify-content: center; z-index: 1100; padding: 40px; }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 88vh; border: 1px solid rgba(255, 255, 255, .2); border-radius: 4px; }
+    .lightbox-close { position: absolute; top: 24px; right: 34px; font-size: 32px; color: #fff; background: none; border: none; cursor: pointer; }
+
+    /* CONTACT */
+    .contact-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; max-width: 1180px; margin: 0 auto; align-items: start; }
+    .contact-info h2 { font-size: clamp(30px, 3.6vw, 42px); margin-bottom: 18px; }
+    .contact-info p { color: var(--mist); font-size: 15px; margin-bottom: 28px; }
+    .info-row { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 22px; }
+    .info-row svg { flex-shrink: 0; margin-top: 2px; }
+    .info-row b { display: block; font-size: 15px; color: var(--navy); }
+    .info-row span, .info-row a { font-size: 14px; color: var(--mist); }
+    .whatsapp-card { background: #fff; border: 1px solid var(--line); padding: 22px; border-radius: 4px; margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .whatsapp-card b { display: block; color: var(--navy); font-family: 'Cormorant Garamond', serif; font-size: 19px; }
+
+    form.enquiry { background: #fff; border: 1px solid var(--line); padding: 36px; border-radius: 4px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-field { margin-bottom: 16px; }
+    .form-field label { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--mist); margin-bottom: 7px; font-weight: 600; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 2px;
+      font-family: 'Jost', sans-serif; font-size: 14.5px; background: var(--ivory); color: var(--ink);
+    }
+    .form-field textarea { resize: vertical; min-height: 90px; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .form-field .field-error { display: none; color: #b3463b; font-size: 12px; margin-top: 6px; line-height: 1.4; }
+    .form-field.invalid input, .form-field.invalid select { border-color: #b3463b; }
+    .form-field.invalid .field-error { display: block; }
+    form.enquiry .btn { width: 100%; justify-content: center; margin-top: 6px; }
+    .form-note { font-size: 12px; color: var(--mist); margin-top: 14px; text-align: center; }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: rgba(255, 255, 255, .75); padding: 60px 6vw 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; max-width: 1300px; margin: 0 auto; }
+    .footer-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .footer-brand img { height: 46px; }
+    .footer-brand .n1 { font-family: 'Cormorant Garamond', serif; color: #fff; font-size: 19px; font-weight: 700; }
+    .footer-brand .n2 { font-size: 9px; letter-spacing: .22em; color: var(--gold-light); text-transform: uppercase; }
+    footer p { font-size: 13.5px; color: rgba(255, 255, 255, .55); max-width: 280px; }
+    footer h5 { color: #fff; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px; font-weight: 600; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer ul li { margin-bottom: 10px; font-size: 14px; }
+    footer ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1300px; margin: 50px auto 0; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: rgba(255, 255, 255, .45);
+    }
+
+    /* FLOATING BUTTONS */
+    .whatsapp-float {
+      position: fixed; bottom: 26px; right: 26px; background: #25D366; width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); z-index: 400; animation: pulse 2.4s infinite;
+    }
+    .instagram-float {
+      position: fixed; bottom: 100px; right: 26px; width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); z-index: 400;
+      background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+      animation: pulse-ig 2.4s infinite; transition: transform 0.25s ease;
+    }
+    .instagram-float:hover { transform: scale(1.12); }
+    @keyframes pulse-ig {
+      0% { box-shadow: 0 0 0 0 rgba(214, 36, 159, .55); }
+      70% { box-shadow: 0 0 0 16px rgba(214, 36, 159, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(214, 36, 159, 0); }
+    }
+    .trips-float {
+      position: fixed; bottom: 174px; right: 26px; width: 60px; height: 60px; border-radius: 50%;
+      border: 2px solid var(--gold-light); background: linear-gradient(145deg, #1b2e56 0%, #0f1c3a 100%);
+      color: var(--gold-light); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; cursor: pointer; box-shadow: 0 10px 26px rgba(15, 28, 58, .48); z-index: 400;
+      animation: pulse-trips 2.4s infinite; transition: transform .25s ease, opacity .25s ease, visibility .25s ease, background .25s ease;
+      padding: 4px; text-align: center;
+    }
+    .trips-float .trips-float-label { font-family: 'Jost', sans-serif; font-size: 7.5px; font-weight: 700; line-height: 1.05; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+    .trips-float:hover { transform: scale(1.1); background: linear-gradient(145deg, var(--gold-light) 0%, var(--gold) 100%); color: var(--navy); border-color: #fff; }
+    .trips-float:hover .trips-float-label { color: var(--navy); }
+    .trips-float.hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(.8); }
+    .trips-float .trips-tooltip {
+      position: absolute; right: 72px; top: 50%; transform: translateY(-50%) translateX(6px);
+      background: var(--navy); color: #fff; border: 1px solid rgba(231, 194, 115, .45); padding: 7px 13px;
+      border-radius: 999px; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; white-space: nowrap;
+      opacity: 0; pointer-events: none; box-shadow: 0 8px 22px rgba(15, 28, 58, .35); transition: opacity .22s ease, transform .22s ease;
+    }
+    .trips-float:hover .trips-tooltip, .trips-float:focus-visible .trips-tooltip { opacity: 1; transform: translateY(-50%) translateX(0); }
+    @keyframes pulse-trips {
+      0% { box-shadow: 0 0 0 0 rgba(201, 151, 46, .55); }
+      70% { box-shadow: 0 0 0 15px rgba(201, 151, 46, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(201, 151, 46, 0); }
+    }
+
+    /* WELCOME POPUP */
+    .welcome-overlay {
+      position: fixed; inset: 0; background: rgba(8, 15, 32, 0.72); backdrop-filter: blur(6px); z-index: 900;
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease, visibility .35s ease;
+    }
+    .welcome-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .welcome-popup {
+      position: relative; width: 100%; max-width: 470px; max-height: 88vh; overflow-y: auto; border-radius: 16px;
+      background-color: var(--navy); background-size: cover; background-position: center; color: #fff;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, .58); border: 1px solid rgba(231, 194, 115, .45);
+      transform: translateY(18px) scale(.96); transition: transform .3s ease;
+    }
+    .welcome-overlay.open .welcome-popup { transform: translateY(0) scale(1); }
+    .welcome-popup::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(165deg, rgba(15, 28, 58, .76) 0%, rgba(15, 28, 58, .72) 48%, rgba(10, 19, 40, .92) 100%); z-index: 0;
+    }
+    .welcome-close {
+      position: absolute; top: 10px; right: 10px; z-index: 3; width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .45); background: rgba(15, 28, 58, .68); color: #fff; font-size: 20px;
+      line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s ease, transform .2s ease;
+    }
+    .welcome-close:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); transform: rotate(90deg); }
+    .welcome-body { position: relative; z-index: 2; padding: 28px 24px 22px; text-align: center; }
+    .welcome-eyebrow { display: inline-block; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 6px; }
+    .welcome-body h2 { color: #fff; font-size: clamp(22px, 3vw, 28px); line-height: 1.15; margin: 0 0 8px; }
+    .welcome-desc { color: rgba(255, 255, 255, .92); font-size: 13.5px; margin: 0 auto 6px; max-width: 400px; }
+    .welcome-subdesc { color: rgba(255, 255, 255, .82); font-size: 12.5px; margin: 0 auto 14px; max-width: 400px; }
+    .welcome-highlights { list-style: none; margin: 0 auto 16px; padding: 0; max-width: 390px; display: grid; gap: 7px; text-align: left; }
+    .welcome-highlights li { background: rgba(255, 255, 255, .11); border: 1px solid rgba(231, 194, 115, .36); backdrop-filter: blur(4px); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; color: #fff; font-weight: 500; }
+    .welcome-cta { border-radius: 999px; padding: 11px 22px; font-size: 11.5px; letter-spacing: .08em; box-shadow: 0 10px 24px rgba(201, 151, 46, .35); }
+    .welcome-secondary { margin: 10px 0 0; font-style: italic; font-size: 12px; color: var(--gold-light); }
+
+    /* UPCOMING TRIPS & BOOKING MODALS */
+    .trips-modal-box { max-width: 820px; padding: 34px 30px; }
+    .trips-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 16px; margin-top: 20px; }
+    .trip-reg-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+      display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 26px -18px rgba(15, 28, 58, .35);
+    }
+    .trip-reg-card h4 { font-size: 22px; line-height: 1.2; color: var(--navy); }
+    .trip-meta { font-size: 13.5px; color: var(--mist); display: grid; gap: 4px; }
+    .trip-meta strong { color: var(--navy); }
+    .trip-seats-pill { display: inline-block; align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #dcfce7; color: #166534; }
+    .trip-seats-pill.low { background: #fef3c7; color: #92400e; }
+    .trip-seats-pill.soldout { background: #fee2e2; color: #991b1b; }
+    .trip-reg-actions { display: grid; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .trip-reg-actions .btn { width: 100%; justify-content: center; border-radius: 999px; padding: 10px 14px; font-size: 12px; }
+    .trips-state-box { background: #fcfaf4; border: 1px dashed rgba(201, 151, 46, .6); border-radius: 12px; padding: 26px 20px; text-align: center; color: var(--mist); margin-top: 18px; font-size: 14.5px; }
+    .itinerary-day-item { border-left: 2px solid var(--gold); padding: 4px 0 12px 16px; margin-left: 6px; }
+    .itinerary-day-item strong { display: block; color: var(--navy); font-size: 15px; }
+    .facilities-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .facilities-chips span { background: var(--ivory); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; color: var(--navy); }
+    .booking-confirm-box { text-align: center; padding: 14px 4px; }
+    .booking-ref-badge { display: inline-block; margin: 12px 0 18px; padding: 10px 22px; border-radius: 999px; background: var(--navy); color: var(--gold-light); font-weight: 700; letter-spacing: .12em; font-size: 16px; }
+    .extra-traveller-row { display: grid; grid-template-columns: 1.5fr 0.7fr; gap: 10px; margin-bottom: 10px; }
+
+    @media (max-width: 600px) {
+      .welcome-body { padding: 42px 20px 28px; }
+      .welcome-body h2 { font-size: 25px; }
+      .welcome-cta { width: 100%; justify-content: center; padding: 13px 18px; font-size: 12px; white-space: normal; text-align: center; }
+      .trips-modal-box { padding: 24px 18px; }
+      .trips-float .trips-tooltip { display: none; }
+      .extra-traveller-row { grid-template-columns: 1fr; }
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
+      70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* REVIEW VIDEO CARD */
+    .review-video-wrap { margin: 48px auto 0; max-width: 380px; background: var(--navy); border-radius: 20px; overflow: hidden; position: relative; box-shadow: 0 24px 56px -12px rgba(15, 28, 58, .45); }
+    .review-video-wrap video { width: 100%; display: block; border-radius: 20px 20px 0 0; max-height: 500px; object-fit: cover; background: #000; }
+    .review-video-controls { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 16px 20px; background: var(--navy); border-radius: 0 0 20px 20px; }
+    .review-ctrl-btn {
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%;
+      width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff;
+      transition: background 0.2s, transform 0.18s; font-size: 18px;
+    }
+    .review-ctrl-btn:hover { background: var(--gold); transform: scale(1.1); }
+    .review-video-label { color: var(--gold-light); font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: .15em; text-transform: uppercase; text-align: center; padding-bottom: 4px; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    @media (max-width:1080px) {
+      .pkg-grid { grid-template-columns: repeat(2, 1fr); }
+      .review-grid { grid-template-columns: 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .reels-nav-prev { left: 5px; }
+      .reels-nav-next { right: 5px; }
+    }
+    @media (max-width:760px) {
+      section { padding: 65px 5vw; }
+      .hero-content h1 { font-size: 38px; }
+      .hero-content p { font-size: 15px; margin: 16px 0 24px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .hero-actions .btn { justify-content: center; width: 55%; min-width: 200px; max-width: 260px; padding: 13px 22px; }
+      nav.main-nav {
+        position: fixed; top: 0; right: -100%; height: 100vh; width: 78vw; max-width: 320px; background: var(--navy);
+        flex-direction: column; justify-content: center; align-items: flex-start; padding: 40px; gap: 26px; transition: right .4s ease;
+      }
+      nav.main-nav.open { right: 0; }
+      nav.main-nav a { color: #fff !important; font-size: 16px; }
+      .hamburger { display: flex; }
+      .nav-cta .btn-gold { display: none; }
+      .pkg-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .modal { padding: 24px; }
+      .modal-grid { grid-template-columns: 1fr; }
+      .reel-card { flex: 0 0 230px; height: 420px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="brand">
+      <img src="logo.png" alt="Aura Velle Holidays logo">
+      <div class="brand-text">
+        <div class="n1">Aura Velle Holidays</div>
+        <div class="n2">Travel Beyond Destinations</div>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#upcoming-trips">Book Now</a>
+      <a href="#packages">Packages</a>
+      <a href="#recent-journeys">Journeys</a>
+      <a href="#reels">Reels</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#upcoming-trips" class="btn btn-gold">Book Trip</a>
+      <button class="login-btn-circle" id="loginBtn" onclick="openAuthModal()" aria-label="Login or Account" title="Login">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-slider" id="heroSlider">
+      <div class="hero-slide hero-slide-1 active"></div>
+      <div class="hero-slide hero-slide-2"></div>
+      <div class="hero-slide hero-slide-3"></div>
+      <div class="hero-slide hero-slide-4"></div>
+      <div class="hero-slide hero-slide-5"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span class="eyebrow">Uttarakhand · Himalayas · Beyond</span>
+      <h1>Travel Beyond <em>Destinations</em></h1>
+      <p>Handcrafted Char Dham Yatras, sacred Do Dham pilgrimages, scenic Himalayan treks and hill-station escapes —
+        planned end‑to‑end by local mountain experts.</p>
+      <div class="hero-actions">
+        <a href="#upcoming-trips" class="btn btn-gold">Book Upcoming Trips</a>
+        <a href="#reels" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          explore views
+        </a>
+      </div>
+    </div>
+
+    <div class="slider-dots" id="sliderDots">
+      <button class="slider-dot active" data-slide="0" onclick="setHeroSlide(0)" aria-label="Slide 1"></button>
+      <button class="slider-dot" data-slide="1" onclick="setHeroSlide(1)" aria-label="Slide 2"></button>
+      <button class="slider-dot" data-slide="2" onclick="setHeroSlide(2)" aria-label="Slide 3"></button>
+      <button class="slider-dot" data-slide="3" onclick="setHeroSlide(3)" aria-label="Slide 4"></button>
+      <button class="slider-dot" data-slide="4" onclick="setHeroSlide(4)" aria-label="Slide 5"></button>
+    </div>
+
+    <div class="scroll-cue"><span>Scroll</span><span class="stick"></span></div>
+  </section>
+
+  <!-- LIVE UPCOMING TRIPS & BOOK NOW (EDITABLE FROM ADMIN PANEL) -->
+  <section class="packages" id="upcoming-trips" style="background:var(--ivory);">
+    <div class="section-head reveal">
+      <span class="eyebrow">Live Departures</span>
+      <h2>Upcoming Trips &amp; Book Now</h2>
+      <p>Real-time dates, itineraries, facilities, and seats managed directly by Aura Velle Holidays.</p>
+    </div>
+    <div id="liveTripsSection" style="max-width:1180px;margin:0 auto;">
+      <div class="trips-state-box">Loading upcoming trips…</div>
+    </div>
+  </section>
+
+  <!-- REELS SECTION -->
+  <section class="reels-section" id="reels">
+    <div class="section-head reveal">
+      <span class="eyebrow">Moments in Motion</span>
+      <h2>Himalayan Video Reels</h2>
+      <p>Tap any video reel to play. Playing one video will automatically pause the others.</p>
+    </div>
+
+    <div class="reels-wrapper reveal">
+      <button class="reels-nav-btn reels-nav-prev" id="reelsPrev" aria-label="Previous Reels">&larr;</button>
+      <div class="reels-track" id="reelsTrack">
+        <div class="reel-card">
+          <video class="reel-video" src="super_1st_video.mp4" playsinline preload="metadata" poster="nanital_gateway.jpg"></video>
+          <div class="reel-overlay">
+            <div class="reel-header"><span class="reel-badge">Featured Reel</span><button class="reel-mute-btn" aria-label="Mute sound">🔇</button></div>
+            <button class="reel-play-btn" aria-label="Play Reel">▶</button>
+            <div class="reel-footer"><h4>Himalayan Gateway &amp; Vistas</h4><p>@auravelleholidays</p></div>
+          </div>
+        </div>
+        <div class="reel-card">
+          <video class="reel-video" src="gallery.mp4" playsinline preload="metadata" poster="chandrashila-top-view.jpg"></video>
+          <div class="reel-overlay">
+            <div class="reel-header"><span class="reel-badge">Trek Highlights</span><button class="reel-mute-btn" aria-label="Mute sound">🔇</button></div>
+            <button class="reel-play-btn" aria-label="Play Reel">▶</button>
+            <div class="reel-footer"><h4>High Peak Expeditions</h4><p>@auravelleholidays</p></div>
+          </div>
+        </div>
+        <div class="reel-card">
+          <video class="reel-video" src="review.mp4" playsinline preload="metadata" poster="char_dham.jpg"></video>
+          <div class="reel-overlay">
+            <div class="reel-header"><span class="reel-badge">Testimonial</span><button class="reel-mute-btn" aria-label="Mute sound">🔇</button></div>
+            <button class="reel-play-btn" aria-label="Play Reel">▶</button>
+            <div class="reel-footer"><h4>Client Stories &amp; Reviews</h4><p>@auravelleholidays</p></div>
+          </div>
+        </div>
+        <div class="reel-card">
+          <video class="reel-video" src="video1.mp4" playsinline preload="metadata" poster="do _dham.jpg"></video>
+          <div class="reel-overlay">
+            <div class="reel-header"><span class="reel-badge">Pilgrimage</span><button class="reel-mute-btn" aria-label="Mute sound">🔇</button></div>
+            <button class="reel-play-btn" aria-label="Play Reel">▶</button>
+            <div class="reel-footer"><h4>Char Dham Holy Darshan</h4><p>@auravelleholidays</p></div>
+          </div>
+        </div>
+        <div class="reel-card">
+          <video class="reel-video" src="video2.mp4" playsinline preload="metadata" poster="kartik-swami-temple-1.jpg"></video>
+          <div class="reel-overlay">
+            <div class="reel-header"><span class="reel-badge">Sacred Circuit</span><button class="reel-mute-btn" aria-label="Mute sound">🔇</button></div>
+            <button class="reel-play-btn" aria-label="Play Reel">▶</button>
+            <div class="reel-footer"><h4>Do Dham Yatra Memories</h4><p>@auravelleholidays</p></div>
+          </div>
+        </div>
+        <div class="reel-card">
+          <video class="reel-video" src="video3.mp4" playsinline preload="metadata" poster="Tungnath.jpg"></video>
+          <div class="reel-overlay">
+            <div class="reel-header"><span class="reel-badge">Hill Escape</span><button class="reel-mute-btn" aria-label="Mute sound">🔇</button></div>
+            <button class="reel-play-btn" aria-label="Play Reel">▶</button>
+            <div class="reel-footer"><h4>Nainital &amp; Alpine Lakes</h4><p>@auravelleholidays</p></div>
+          </div>
+        </div>
+      </div>
+      <button class="reels-nav-btn reels-nav-next" id="reelsNext" aria-label="Next Reels">&rarr;</button>
+    </div>
+  </section>
+
+  <!-- SIGNATURE PACKAGES -->
+  <section class="packages" id="packages">
+    <div class="section-head reveal">
+      <span class="eyebrow">Hand-Crafted Itineraries</span>
+      <h2>Our Signature Journeys</h2>
+      <p>Explore Uttarakhand with our customized pilgrimage, trek, and leisure packages. Tap any package for full details.</p>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card reveal">
+        <div class="pkg-img"><span class="pkg-tag">Pilgrimage</span><img src="char_dham.jpg" alt="Char Dham Yatra - Kedarnath Badrinath"></div>
+        <div class="pkg-body">
+          <h3>Char Dham Yatra</h3>
+          <div class="pkg-dur">9 Nights / 10 Days · Haridwar to Haridwar</div>
+          <ul>
+            <li>Yamunotri, Gangotri, Kedarnath &amp; Badrinath</li>
+            <li>Haridwar to Haridwar Complete Circuit</li>
+            <li>Deluxe Stay &amp; Pure Veg Meal Plans</li>
+          </ul>
+          <div class="pkg-actions">
+            <button class="btn btn-navy" onclick="openModal('modal-chardham')">View Full Itinerary</button>
+            <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/916397240414?text=Hi%20Aura%20Velle%20Holidays%2C%20I%27m%20interested%20in%20the%20Char%20Dham%20Yatra%20(9%20Nights%20/%2010%20Days)%20package.">Enquire on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-img"><span class="pkg-tag">Pilgrimage</span><img src="do _dham.jpg" alt="Do Dham Yatra - Kedarnath & Badrinath"></div>
+        <div class="pkg-body">
+          <h3>Do Dham Yatra</h3>
+          <div class="pkg-dur">5 Nights / 6 Days · Haridwar to Haridwar</div>
+          <ul>
+            <li>Kedarnath &amp; Badrinath Holy Darshan</li>
+            <li>Haridwar to Haridwar Transport</li>
+            <li>Comfortable Stays &amp; VIP Support</li>
+          </ul>
+          <div class="pkg-actions">
+            <button class="btn btn-navy" onclick="openModal('modal-dodham')">View Full Itinerary</button>
+            <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/916397240414?text=Hi%20Aura%20Velle%20Holidays%2C%20I%27m%20interested%20in%20the%20Do%20Dham%20Yatra%20(5%20Nights%20/%206%20Days)%20package.">Enquire on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-img"><span class="pkg-tag">Trek &amp; Sacred</span><img src="chandrashila-top-view.jpg" alt="Chandrashila Peak View"></div>
+        <div class="pkg-body">
+          <h3>Deoria Tall, Tungnath, Chandrashila &amp; Kartik Swami Mandir</h3>
+          <div class="pkg-dur">4 Nights / 5 Days · Ex-Rishikesh</div>
+          <div class="pkg-sub-images">
+            <img src="chandrashila-top-view.jpg" alt="Chandrashila Top View">
+            <img src="kartik-swami-temple-1.jpg" alt="Kartik Swami Temple">
+            <img src="deoria tall.png" alt="Deoria Tall">
+          </div>
+          <ul>
+            <li>Deoria Tall Lake &amp; Camping</li>
+            <li>Highest Shiva Temple at Tungnath</li>
+            <li>Chandrashila Summit &amp; Kartik Swami</li>
+          </ul>
+          <div class="pkg-actions">
+            <button class="btn btn-navy" onclick="openModal('modal-deoriatall')">View Full Itinerary</button>
+            <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/916397240414?text=Hi%20Aura%20Velle%20Holidays%2C%20I%27m%20interested%20in%20the%20Deoria%20Tall%2C%20Tungnath%2C%20Chandrashila%20%26%20Kartik%20Swami%20Mandir%20package.">Enquire on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-img"><span class="pkg-tag">Leisure Escape</span><img src="nanital_gateway.jpg" alt="Nainital Lake View Gateway"></div>
+        <div class="pkg-body">
+          <h3>Nainital Gateway</h3>
+          <div class="pkg-dur">4 Nights / 5 Days · Meerut to Meerut</div>
+          <ul>
+            <li>Naini Lake Boating &amp; Mall Road</li>
+            <li>Bhimtal, Sattal &amp; Mukteshwar Tours</li>
+            <li>Comfortable Meerut to Meerut Transport</li>
+          </ul>
+          <div class="pkg-actions">
+            <button class="btn btn-navy" onclick="openModal('modal-nainital')">View Full Itinerary</button>
+            <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/916397240414?text=Hi%20Aura%20Velle%20Holidays%2C%20I%27m%20interested%20in%20the%20Nainital%20Gateway%20(4%20Nights%20/%205%20Days%2C%20Meerut%20to%20Meerut)%20package.">Enquire on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE RECENT JOURNEYS (EDITABLE FROM ADMIN PANEL) -->
+  <section class="packages" id="recent-journeys" style="background:var(--ivory);">
+    <div class="section-head reveal">
+      <span class="eyebrow">Recent Travel Stories</span>
+      <h2>Recent Journeys</h2>
+      <p>Highlights and photographs from our recently completed Himalayan expeditions.</p>
+    </div>
+    <div id="recentJourneysGrid" class="pkg-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+      <div class="trips-state-box" style="grid-column:1/-1;">Loading recent travel stories…</div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightbox-img" src="" alt="Enlarged view">
+  </div>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="section-head reveal">
+      <span class="eyebrow">Client Stories</span>
+      <h2>What Travellers Say</h2>
+      <p>A few words from recent journeys with Aura Velle Holidays.</p>
+    </div>
+
+    <div class="review-video-wrap reveal">
+      <video id="reviewVideo" class="review-video" src="review.mp4" playsinline preload="metadata" poster="char_dham.jpg"></video>
+      <div class="review-video-controls">
+        <button class="review-ctrl-btn" id="reviewPlayBtn" aria-label="Play / Pause" onclick="toggleReviewPlay()">
+          <svg id="reviewPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          <svg id="reviewPauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" /></svg>
+        </button>
+        <span class="review-video-label">Client Review Video</span>
+        <button class="review-ctrl-btn" id="reviewMuteBtn" aria-label="Mute / Unmute" onclick="toggleReviewMute()">
+          <svg id="reviewSoundOnIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" /></svg>
+          <svg id="reviewMutedIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06A8.99 8.99 0 0 0 17.73 18l2 2L21 18.73l-18-18zM12 4L9.91 6.09 12 8.18V4z" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Our Char Dham trip with Aura Velle Holidays was smooth from start to finish. Every hotel and vehicle was exactly as promised, and the team was always reachable!"</p>
+        <div class="reviewer"><div class="avatar">R</div><div><b>Ramesh Chaudhary</b><span>Char Dham Yatra</span></div></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The Deoria Tall &amp; Tungnath trek was extraordinarily organized. Our guide was knowledgeable and made our summit to Chandrashila truly memorable!"</p>
+        <div class="reviewer"><div class="avatar">S</div><div><b>Sanya Kapoor</b><span>Deoria Tall &amp; Tungnath Trek</span></div></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"A relaxed, well-planned Nainital getaway for our family. Meerut to Meerut pickup, hotel stays, and lake tours were managed effortlessly."</p>
+        <div class="reviewer"><div class="avatar">A</div><div><b>Ankit &amp; Priya Sharma</b><span>Nainital Gateway</span></div></div>
+      </div>
+    </div>
+    <p class="review-note">Authentic client testimonials from our recent Uttarakhand tours.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2>Let's Plan Your Trip</h2>
+        <p>Send us your travel dates and group size — we'll reply with a custom itinerary and quote right away!</p>
+
+        <div class="info-row">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z" stroke="#C9972E" stroke-width="1.4" /></svg>
+          <div><b>Call / WhatsApp</b><a id="contactPhoneLink" href="https://wa.me/916397240414" target="_blank">+91 63972 40414</a></div>
+        </div>
+        <div class="info-row">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4V4Z" stroke="#C9972E" stroke-width="1.4" /><path d="m4 6 8 7 8-7" stroke="#C9972E" stroke-width="1.4" /></svg>
+          <div><b>Email</b><a id="contactEmailLink" href="mailto:auravelleholidays77@gmail.com">auravelleholidays77@gmail.com</a></div>
+        </div>
+        <div class="info-row">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" stroke="#C9972E" stroke-width="1.4" /><circle cx="12" cy="10" r="2.4" stroke="#C9972E" stroke-width="1.4" /></svg>
+          <div><b>Based In</b><span id="contactLocation">Uttarakhand, India</span></div>
+        </div>
+
+        <div class="whatsapp-card">
+          <div><b>Prefer to just message us?</b><span style="font-size:13px;color:var(--mist);display:block;">Tap to start a WhatsApp chat instantly.</span></div>
+          <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/916397240414?text=Hi%20Aura%20Velle%20Holidays%2C%20I%20want%20to%20plan%20a%20trip.">WhatsApp Us</a>
+        </div>
+      </div>
+
+      <form class="enquiry reveal" id="enquiryForm" novalidate>
+        <div class="form-row">
+          <div class="form-field" id="f-name-wrap"><label>Full Name</label><input type="text" id="f-name" required maxlength="15" placeholder="Your name"><span class="field-error">Please enter your name (max 15 characters).</span></div>
+          <div class="form-field" id="f-phone-wrap"><label>Phone Number</label><input type="tel" id="f-phone" required maxlength="10" inputmode="numeric" pattern="[0-9]*" placeholder="10-digit mobile number"><span class="field-error">Enter a valid 10-digit phone number.</span></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field" id="f-email-wrap"><label>Email</label><input type="email" id="f-email" required placeholder="you@gmail.com"><span class="field-error">Please enter a valid @gmail.com email address.</span></div>
+          <div class="form-field"><label>Preferred Travel Month</label><input type="text" id="f-date" placeholder="e.g. September 2026"></div>
+        </div>
+        <div class="form-field">
+          <label>Package Interested In</label>
+          <select id="f-package">
+            <option>Char Dham Yatra (9 Nights / 10 Days)</option>
+            <option>Do Dham Yatra (5 Nights / 6 Days)</option>
+            <option>Deoria Tall, Tungnath, Chandrashila, Kartik Swami Mandir (4 Nights / 5 Days)</option>
+            <option>Nainital Gateway (4 Nights / 5 Days)</option>
+            <option>Custom / Other Circuit</option>
+          </select>
+        </div>
+        <div class="form-field" id="f-pax-wrap"><label>Number of Travellers</label><input type="number" id="f-pax" min="1" max="10" placeholder="e.g. 4"><span class="field-error">Number of travellers must be between 1 and 10.</span></div>
+        <div class="form-field"><label>Message</label><textarea id="f-msg" placeholder="Tell us anything else about your trip preferences..."></textarea></div>
+        <button type="submit" class="btn btn-whatsapp">Send Enquiry via WhatsApp</button>
+        <p class="form-note">Submitting opens WhatsApp with your travel details pre-filled.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="logo.png" alt="Aura Velle Holidays">
+          <div><div class="n1">Aura Velle Holidays</div><div class="n2">Travel Beyond Destinations</div></div>
+        </div>
+        <p id="footerWebsiteInfo">Handcrafted Uttarakhand journeys — Char Dham, Do Dham, Deoria Tall &amp; Tungnath Treks, and Nainital Gateways.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#upcoming-trips">Book Now</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#recent-journeys">Recent Journeys</a></li>
+          <li><a href="#reels">Reels</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Packages</h5>
+        <ul>
+          <li><a href="#packages">Char Dham Yatra</a></li>
+          <li><a href="#packages">Do Dham Yatra</a></li>
+          <li><a href="#packages">Deoria Tall &amp; Tungnath</a></li>
+          <li><a href="#packages">Nainital Gateway</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a id="footerWaLink" href="https://wa.me/916397240414" target="_blank">WhatsApp: +91 63972 40414</a></li>
+          <li><a id="footerEmailLink" href="mailto:auravelleholidays77@gmail.com">auravelleholidays77@gmail.com</a></li>
+          <li><a id="footerIgLink" href="https://www.instagram.com/auravelleholidays" target="_blank">Instagram: @auravelleholidays</a></li>
+          <li><a href="#contact">Enquiry Form</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="divider" style="margin:44px auto 0;">
+      <span class="line"></span>
+      <svg class="compass" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#C9972E" stroke-width="1" /><path d="M12 2L14 12L12 22L10 12Z" fill="#C9972E" /><path d="M2 12L12 10L22 12L12 14Z" fill="#C9972E" opacity="0.55" /></svg>
+      <span class="line"></span>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Aura Velle Holidays. All rights reserved.</span>
+      <span>Travel Beyond Destinations</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING BUTTONS -->
+  <button type="button" class="trips-float hidden" id="tripsFloatBtn" aria-label="Upcoming Trips – Register Now">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l4 8 5-5 5 15H2L8 3z"></path><circle cx="17" cy="5" r="1.5" fill="currentColor" stroke="none"></circle></svg>
+    <span class="trips-float-label">BOOK NOW</span>
+    <span class="trips-tooltip">Upcoming Trips – Register Now</span>
+  </button>
+
+  <a class="instagram-float" id="floatIgLink" href="https://www.instagram.com/auravelleholidays" target="_blank" aria-label="Follow us on Instagram">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
+  </a>
+
+  <a class="whatsapp-float" href="https://wa.me/916397240414?text=Hi%20Aura%20Velle%20Holidays%2C%20I%20have%20a%20query." target="_blank" aria-label="Chat on WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.94L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.86 14.03c-.25.7-1.45 1.33-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.26-5.05-4.46-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.18.01.43-.07.68.52.25.6.85 2.06.92 2.21.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.35.07.13.07.72-.18 1.42Z" /></svg>
+  </a>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="modal-auth">
+    <div class="modal auth-modal">
+      <button class="modal-close" onclick="closeModal('modal-auth')" aria-label="Close">&times;</button>
+
+      <div id="authFormsView">
+        <span class="eyebrow" style="margin-bottom:6px;">Aura Velle Account</span>
+        <h3 id="authHeading" style="font-size:30px;margin-bottom:18px;">Welcome Back</h3>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+          <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+        </div>
+        <p class="auth-status" id="authStatus"></p>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-field" id="login-email-wrap">
+            <label for="login-email">Email or Phone Number</label>
+            <input type="text" id="login-email" placeholder="you@gmail.com or 10-digit phone" autocomplete="username" required>
+            <span class="field-error">Please enter a valid email or 10-digit phone number.</span>
+          </div>
+          <div class="form-field" id="login-password-wrap">
+            <label for="login-password">Password</label>
+            <div class="auth-password-wrap">
+              <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required>
+              <button type="button" class="auth-pw-toggle" onclick="togglePasswordVisibility('login-password', this)" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+            <span class="field-error">Please enter your password.</span>
+          </div>
+          <button type="submit" class="btn btn-gold" id="loginSubmitBtn">Login</button>
+        </form>
+
+        <form class="auth-form" id="signupForm" style="display:none;" novalidate>
+          <div class="form-field" id="signup-name-wrap">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" placeholder="Your full name" autocomplete="name" required>
+            <span class="field-error">Please enter your name.</span>
+          </div>
+          <div class="form-field" id="signup-phone-wrap">
+            <label for="signup-phone">Phone Number</label>
+            <input type="tel" id="signup-phone" maxlength="10" inputmode="numeric" pattern="[0-9]*" placeholder="10-digit mobile number" autocomplete="tel" required>
+            <span class="field-error">Enter a valid 10-digit phone number.</span>
+          </div>
+          <div class="form-field" id="signup-email-wrap">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" placeholder="you@gmail.com" autocomplete="email" required>
+            <span class="field-error">Please enter a valid @gmail.com email address.</span>
+          </div>
+          <div class="form-field" id="signup-password-wrap">
+            <label for="signup-password">Password</label>
+            <div class="auth-password-wrap">
+              <input type="password" id="signup-password" placeholder="Minimum 6 characters" autocomplete="new-password" required>
+              <button type="button" class="auth-pw-toggle" onclick="togglePasswordVisibility('signup-password', this)" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+            <span class="field-error">Password must be at least 6 characters.</span>
+          </div>
+          <button type="submit" class="btn btn-gold" id="signupSubmitBtn">Create Account</button>
+        </form>
+
+        <p class="auth-note">Sign in to book upcoming Himalayan trips &amp; view your reservations.</p>
+      </div>
+
+      <div id="authProfileView" class="auth-profile" style="display:none;">
+        <div class="auth-avatar" id="authAvatar">U</div>
+        <h3 id="authUserName">Traveler</h3>
+        <p id="authUserEmail" style="margin-bottom:4px;">user@example.com</p>
+        <p id="authUserPhone" style="font-size:13.5px;margin-bottom:12px;"></p>
+        <div class="my-bookings-box" id="myBookingsList"></div>
+        <button type="button" class="btn btn-navy" onclick="logoutUser()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELCOME POPUP -->
+  <div class="welcome-overlay" id="welcomePopupOverlay" role="dialog" aria-modal="true" aria-labelledby="wpHeading">
+    <div class="welcome-popup" id="welcomePopupCard">
+      <button type="button" class="welcome-close" id="welcomeCloseBtn" aria-label="Close Welcome Popup">&times;</button>
+      <div class="welcome-body">
+        <span class="welcome-eyebrow">Aura Velle Holidays</span>
+        <h2 id="wpHeading">YOUR NEXT ADVENTURE IS JUST A BOOKING AWAY!</h2>
+        <p class="welcome-desc" id="wpDescription">Mountains are waiting, journeys are calling, and unforgettable memories are yet to be made.</p>
+        <p class="welcome-subdesc" id="wpSubDescription">Explore our upcoming Himalayan trips, choose your preferred dates, discover detailed itineraries and reserve your seats before they're gone!</p>
+        <ul class="welcome-highlights">
+          <li id="wpHighlight1">🏔 Explore Upcoming Himalayan Trips</li>
+          <li id="wpHighlight2">📅 Choose Your Preferred Travel Dates</li>
+          <li id="wpHighlight3">🎒 Check Available Seats &amp; Book Your Adventure</li>
+        </ul>
+        <button type="button" class="btn btn-gold welcome-cta" id="wpCtaBtn">EXPLORE TRIPS &amp; REGISTER NOW →</button>
+        <p class="welcome-secondary" id="wpSecondaryText">Your next story begins with a journey.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Upcoming Trips -->
+  <div class="modal-overlay" id="modal-upcoming-trips">
+    <div class="modal trips-modal-box">
+      <button class="modal-close" onclick="closeModal('modal-upcoming-trips')" aria-label="Close">&times;</button>
+      <span class="eyebrow" style="margin-bottom:6px;">Live Departures</span>
+      <h3 style="font-size:32px;">Upcoming Himalayan Trips</h3>
+      <p style="color:var(--mist);font-size:14.5px;margin:6px 0 0;">Live seat availability &amp; schedules fetched directly from Aura Velle Holidays.</p>
+      <div id="upcomingTripsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Trip Itinerary -->
+  <div class="modal-overlay" id="modal-trip-itinerary">
+    <div class="modal trips-modal-box" style="max-width:660px;">
+      <button class="modal-close" onclick="closeModal('modal-trip-itinerary')" aria-label="Close">&times;</button>
+      <span class="eyebrow" style="margin-bottom:6px;">Day-wise Itinerary</span>
+      <h3 id="itinDestination" style="font-size:30px;">Trip Itinerary</h3>
+      <p id="itinDate" style="color:var(--gold);font-weight:600;font-size:13.5px;margin:4px 0 18px;text-transform:uppercase;letter-spacing:.08em;"></p>
+      <div id="itinDaysList"></div>
+      <div style="margin-top:20px;">
+        <h4 style="font-size:20px;margin-bottom:6px;">Facilities Provided</h4>
+        <div id="itinFacilities" class="facilities-chips"></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <button type="button" class="btn btn-outline" style="color:var(--navy);border-color:var(--line);border-radius:999px;" id="itinBackBtn">← Back to Trips</button>
+        <button type="button" class="btn btn-gold" style="border-radius:999px;" id="itinBookBtn">Book Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Trip Booking -->
+  <div class="modal-overlay" id="modal-trip-booking">
+    <div class="modal trips-modal-box" style="max-width:540px;">
+      <button class="modal-close" onclick="closeModal('modal-trip-booking')" aria-label="Close">&times;</button>
+      <div id="bookingFormView">
+        <span class="eyebrow" style="margin-bottom:6px;">Reserve Your Seats</span>
+        <h3 id="bookTripTitle" style="font-size:28px;">Book Trip</h3>
+        <p id="bookTripMeta" style="color:var(--mist);font-size:13.5px;margin:4px 0 18px;"></p>
+        <p class="auth-status" id="bookingStatus"></p>
+
+        <form id="tripBookingForm" class="auth-form" novalidate>
+          <div class="form-field" id="bk-name-wrap"><label for="bk-name">Full Name</label><input type="text" id="bk-name" required placeholder="Your full name"><span class="field-error">Please enter your full name.</span></div>
+          <div class="form-field" id="bk-mobile-wrap"><label for="bk-mobile">Mobile Number</label><input type="tel" id="bk-mobile" maxlength="10" inputmode="numeric" pattern="[0-9]*" required placeholder="10-digit mobile number"><span class="field-error">Enter a valid 10-digit mobile number.</span></div>
+          <div class="form-field" id="bk-email-wrap"><label for="bk-email">Email Address</label><input type="email" id="bk-email" required placeholder="you@gmail.com"><span class="field-error">Please enter a valid email address.</span></div>
+          <div class="form-field" id="bk-count-wrap"><label for="bk-count">Number of Travellers</label><input type="number" id="bk-count" min="1" value="1" required><span class="field-error" id="bk-count-error">Enter a valid number of travellers within remaining seats.</span></div>
+          <div id="extraTravellersWrap" style="margin-bottom:14px;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="btn btn-outline" style="color:var(--navy);border-color:var(--line);border-radius:999px;width:auto;" id="bkBackBtn">← Back</button>
+            <button type="submit" class="btn btn-gold" style="border-radius:999px;flex:1;" id="bkSubmitBtn">Confirm Booking</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="bookingConfirmView" class="booking-confirm-box" style="display:none;">
+        <span class="eyebrow">Booking Confirmed</span>
+        <h3 style="font-size:30px;">Your Seats Are Reserved!</h3>
+        <div class="booking-ref-badge" id="confirmRef">AV-2027-XXXXXX</div>
+        <p id="confirmSummary" style="color:var(--mist);font-size:14.5px;margin:0 0 22px;"></p>
+        <button type="button" class="btn btn-navy" style="border-radius:999px;" id="confirmDoneBtn">View Updated Seats</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNATURE PACKAGE MODALS -->
+  <div class="modal-overlay" id="modal-chardham"><div class="modal"><button class="modal-close" onclick="closeModal('modal-chardham')">&times;</button><h3>Char Dham Yatra</h3><div class="pkg-dur">9 Nights / 10 Days · Haridwar to Haridwar</div><div class="modal-grid"><div class="itin-list"><div class="itin-day"><span class="d">Day 1–2</span><p>Arrive Haridwar, drive to Barkot for Yamunotri darshan.</p></div><div class="itin-day"><span class="d">Day 3–4</span><p>Barkot to Uttarkashi, Gangotri darshan and sacred holy bath.</p></div><div class="itin-day"><span class="d">Day 5–7</span><p>Drive to Sonprayag/Gaurikund, Kedarnath trek/pony, darshan &amp; overnight stay.</p></div><div class="itin-day"><span class="d">Day 8–9</span><p>Descend to Sonprayag, drive via Rudraprayag to Badrinath &amp; Mana village.</p></div><div class="itin-day"><span class="d">Day 10</span><p>Return drive to Rishikesh &amp; Haridwar for final departure.</p></div></div><div class="inc-exc"><h4>Inclusions</h4><ul><li class="yes">Comfortable private vehicle for complete circuit</li><li class="yes">Hotel stay on twin/triple sharing</li><li class="yes">Daily breakfast &amp; dinner</li><li class="yes">Yatra registration &amp; permits</li></ul><h4>Exclusions</h4><ul><li class="no">Pony / palki / helicopter charges</li><li class="no">Personal expenses &amp; lunches</li></ul></div></div><div class="modal-price"><a class="btn btn-whatsapp" target="_blank" href="https://wa.me/916397240414?text=Hi%20Aura%20Velle%20Holidays%2C%20I%27m%20interested%20in%20the%20Char%20Dham%20Yatra%20(9%20Nights%20/%2010%20Days)%20package.">Enquire on WhatsApp</a></div></div></div>
+  <div class="modal-overlay" id="modal-dodham"><div class="modal"><button class="modal-close" onclick="closeModal('modal-dodham')">&times;</button><h3>Do Dham Yatra</h3><div class="pkg-dur">5 Nights / 6 Days · Haridwar to Haridwar</div><div class="modal-grid"><div class="itin-list"><div class="itin-day"><span class="d">Day 1</span><p>Pick up from Haridwar, drive to Guptkashi / Sonprayag.</p></div><div class="itin-day"><span class="d">Day 2–3</span><p>Trek / pony to Kedarnath Temple, evening Aarti &amp; darshan, return to Sonprayag.</p></div><div class="itin-day"><span class="d">Day 4–5</span><p>Drive to Badrinath via Chopta, holy bath at Tapt Kund &amp; Badrinath Darshan.</p></div><div class="itin-day"><span class="d">Day 6</span><p>Return drive via Devprayag back to Haridwar.</p></div></div><div class="inc-exc"><h4>Inclusions</h4><ul><li class="yes">Private vehicle (Haridwar to Haridwar)</li><li class="yes">Hotel stay &amp; meal plan</li><li class="yes">Driver allowances &amp; toll charges</li></ul><h4>Exclusions</h4><ul><li class="no">Helicopter / pony tickets</li><li class="no">Personal extra meals</li></ul></div></div><div class="modal-price"><a class="btn btn-whatsapp" target="_blank" href="https://wa.me/916397240414?text=Hi%20Aura%20Velle%20Holidays%2C%20I%27m%20interested%20in%20the%20Do%20Dham%20Yatra%20(5%20Nights%20/%206%20Days)%20package.">Enquire on WhatsApp</a></div></div></div>
+  <div class="modal-overlay" id="modal-deoriatall"><div class="modal"><button class="modal-close" onclick="closeModal('modal-deoriatall')">&times;</button><h3>Deoria Tall, Tungnath, Chandrashila &amp; Kartik Swami Mandir</h3><div class="pkg-dur">4 Nights / 5 Days · Ex-Rishikesh</div><div class="modal-grid"><div class="itin-list"><div class="itin-day"><span class="d">Day 1</span><p>Drive from Rishikesh to Sari Village, short trek to Deoria Tall Lake &amp; camp stay.</p></div><div class="itin-day"><span class="d">Day 2</span><p>Trek down to Sari, drive to Chopta, trek to Tungnath Temple &amp; Chandrashila Peak.</p></div><div class="itin-day"><span class="d">Day 3</span><p>Drive from Chopta to Rudraprayag / Pokhari area, evening relaxation.</p></div><div class="itin-day"><span class="d">Day 4</span><p>Trek to Kartik Swami Mandir, panoramic 360-degree Himalayan views.</p></div><div class="itin-day"><span class="d">Day 5</span><p>Return drive to Rishikesh with memories of a lifetime.</p></div></div><div class="inc-exc"><h4>Inclusions</h4><ul><li class="yes">Camping / Guesthouse stays</li><li class="yes">Trekking guide &amp; equipment</li><li class="yes">Breakfast &amp; dinner</li><li class="yes">Transfers from Rishikesh</li></ul><h4>Exclusions</h4><ul><li class="no">Personal trekking gear</li><li class="no">Unscheduled extra stays</li></ul></div></div><div class="modal-price"><a class="btn btn-whatsapp" target="_blank" href="https://wa.me/916397240414?text=Hi%20Aura%20Velle%20Holidays%2C%20I%27m%20interested%20in%20the%20Deoria%20Tall%20%26%20Tungnath%20package.">Enquire on WhatsApp</a></div></div></div>
+  <div class="modal-overlay" id="modal-nainital"><div class="modal"><button class="modal-close" onclick="closeModal('modal-nainital')">&times;</button><h3>Nainital Gateway</h3><div class="pkg-dur">4 Nights / 5 Days · Meerut to Meerut</div><div class="modal-grid"><div class="itin-list"><div class="itin-day"><span class="d">Day 1</span><p>Pickup from Meerut, scenic drive to Nainital, evening check-in &amp; Mall Road stroll.</p></div><div class="itin-day"><span class="d">Day 2</span><p>Naini Lake boating, Naina Devi Temple &amp; Snow View Point ropeway.</p></div><div class="itin-day"><span class="d">Day 3</span><p>Full day Lake Tour: Bhimtal, Sattal, Naukuchiatal &amp; Kainchi Dham temple visit.</p></div><div class="itin-day"><span class="d">Day 4–5</span><p>Mukteshwar sightseeing, organic gardens, return drive to Meerut.</p></div></div><div class="inc-exc"><h4>Inclusions</h4><ul><li class="yes">Meerut to Meerut dedicated cab</li><li class="yes">Hotel accommodation on twin sharing</li><li class="yes">Daily breakfast &amp; dinner</li></ul><h4>Exclusions</h4><ul><li class="no">Boating &amp; ropeway entry tickets</li><li class="no">Personal shopping expenses</li></ul></div></div><div class="modal-price"><a class="btn btn-whatsapp" target="_blank" href="https://wa.me/916397240414?text=Hi%20Aura%20Velle%20Holidays%2C%20I%27m%20interested%20in%20the%20Nainital%20Gateway%20package.">Enquire on WhatsApp</a></div></div></div>
+
+  <!-- SCRIPTS -->
+  <script src="supabase-config.js"></script>
+  <script>
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 50));
+
+    const hamburger = document.getElementById('hamburger');
+    const mainNav = document.getElementById('mainNav');
+    hamburger.addEventListener('click', () => mainNav.classList.toggle('open'));
+    document.querySelectorAll('#mainNav a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
+
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    const mobileMediaQuery = window.matchMedia('(max-width: 760px)');
+    let currentSlide = 0;
+    let heroTimer = null;
+
+    function getActiveSlideCount() { return mobileMediaQuery.matches ? 4 : slides.length; }
+    function showHeroSlide(index) {
+      const safeIndex = index % getActiveSlideCount();
+      slides.forEach((s, i) => s.classList.toggle('active', i === safeIndex));
+      dots.forEach((d, i) => d.classList.toggle('active', i === safeIndex));
+      currentSlide = safeIndex;
+    }
+    function setHeroSlide(index) { showHeroSlide(index); resetHeroTimer(); }
+    function resetHeroTimer() { clearInterval(heroTimer); heroTimer = setInterval(() => showHeroSlide((currentSlide + 1) % getActiveSlideCount()), 4500); }
+    resetHeroTimer();
+
+    // Reels & Review Video
+    const allReelVideos = document.querySelectorAll('.reel-video');
+    const reviewVid = document.getElementById('reviewVideo');
+    const allPageVideos = [...allReelVideos, ...(reviewVid ? [reviewVid] : [])];
+    function pauseAllExcept(playing) { allPageVideos.forEach(v => { if (v !== playing) v.pause(); }); }
+
+    allReelVideos.forEach(video => {
+      const card = video.closest('.reel-card');
+      const playBtn = card.querySelector('.reel-play-btn');
+      const muteBtn = card.querySelector('.reel-mute-btn');
+      video.addEventListener('play', () => { pauseAllExcept(video); card.classList.add('playing'); if (playBtn) playBtn.innerHTML = '❚❚'; });
+      video.addEventListener('pause', () => { card.classList.remove('playing'); if (playBtn) playBtn.innerHTML = '▶'; });
+      const toggle = e => { if (e) e.stopPropagation(); video.paused ? video.play().catch(() => {}) : video.pause(); };
+      if (playBtn) playBtn.addEventListener('click', toggle);
+      video.addEventListener('click', toggle);
+      if (muteBtn) muteBtn.addEventListener('click', e => { e.stopPropagation(); video.muted = !video.muted; muteBtn.innerHTML = video.muted ? '🔇' : '🔊'; });
+    });
+
+    function toggleReviewPlay() {
+      if (!reviewVid) return;
+      if (reviewVid.paused) {
+        pauseAllExcept(reviewVid); reviewVid.play().catch(() => {});
+        document.getElementById('reviewPlayIcon').style.display = 'none';
+        document.getElementById('reviewPauseIcon').style.display = 'inline';
+      } else {
+        reviewVid.pause();
+        document.getElementById('reviewPlayIcon').style.display = 'inline';
+        document.getElementById('reviewPauseIcon').style.display = 'none';
+      }
+    }
+    function toggleReviewMute() {
+      if (!reviewVid) return;
+      reviewVid.muted = !reviewVid.muted;
+      document.getElementById('reviewSoundOnIcon').style.display = reviewVid.muted ? 'none' : 'inline';
+      document.getElementById('reviewMutedIcon').style.display = reviewVid.muted ? 'inline' : 'none';
+    }
+    if (reviewVid) {
+      reviewVid.addEventListener('pause', () => { document.getElementById('reviewPlayIcon').style.display = 'inline'; document.getElementById('reviewPauseIcon').style.display = 'none'; });
+      reviewVid.addEventListener('play', () => pauseAllExcept(reviewVid));
+    }
+    const reelsTrack = document.getElementById('reelsTrack');
+    if (reelsTrack) {
+      document.getElementById('reelsPrev').addEventListener('click', () => reelsTrack.scrollBy({ left: -290, behavior: 'smooth' }));
+      document.getElementById('reelsNext').addEventListener('click', () => reelsTrack.scrollBy({ left: 290, behavior: 'smooth' }));
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = ''; }
+    document.querySelectorAll('.modal-overlay').forEach(ov => ov.addEventListener('click', e => { if (e.target === ov) { ov.classList.remove('active'); document.body.style.overflow = ''; } }));
+    function openLightbox(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
+    document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
+
+    function showFieldError(id) { const el = document.getElementById(id); if (el) el.classList.add('invalid'); }
+    function clearFieldError(id) { const el = document.getElementById(id); if (el) el.classList.remove('invalid'); }
+
+    // Enquiry Form
+    const enquiryForm = document.getElementById('enquiryForm');
+    const fPhoneInput = document.getElementById('f-phone');
+    const fNameInput = document.getElementById('f-name');
+    const fEmailInput = document.getElementById('f-email');
+    const fPaxInput = document.getElementById('f-pax');
+    let activeWhatsappNumber = '916397240414';
+
+    fPhoneInput.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 10); clearFieldError('f-phone-wrap'); });
+    fNameInput.addEventListener('input', function () { if (this.value.length > 15) this.value = this.value.slice(0, 15); clearFieldError('f-name-wrap'); });
+    fEmailInput.addEventListener('input', () => clearFieldError('f-email-wrap'));
+    fPaxInput.addEventListener('input', () => clearFieldError('f-pax-wrap'));
+
+    enquiryForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      ['f-name-wrap', 'f-phone-wrap', 'f-email-wrap', 'f-pax-wrap'].forEach(clearFieldError);
+      const name = fNameInput.value.trim(), phone = fPhoneInput.value.trim(), email = fEmailInput.value.trim();
+      const date = document.getElementById('f-date').value, pkg = document.getElementById('f-package').value;
+      const paxRaw = fPaxInput.value.trim(), msg = document.getElementById('f-msg').value;
+
+      let ok = true;
+      if (!name || name.length > 15) { showFieldError('f-name-wrap'); ok = false; }
+      if (!/^\d{10}$/.test(phone)) { showFieldError('f-phone-wrap'); ok = false; }
+      if (!/^[^\s@]+@gmail\.com$/i.test(email)) { showFieldError('f-email-wrap'); ok = false; }
+      if (paxRaw !== '' && (isNaN(parseInt(paxRaw, 10)) || +paxRaw < 1 || +paxRaw > 10)) { showFieldError('f-pax-wrap'); ok = false; }
+      if (!ok) return;
+
+      let text = `Hi Aura Velle Holidays, I'd like to enquire about a trip.\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nPackage: ${pkg}\n`;
+      if (paxRaw) text += `Travellers: ${paxRaw}\n`;
+      if (date) text += `Preferred Month: ${date}\n`;
+      if (msg) text += `Message: ${msg}`;
+      window.open(`https://wa.me/${activeWhatsappNumber}?text=${encodeURIComponent(text)}`, '_blank');
+    });
+
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ================= SUPABASE INTEGRATION =================
+    const SUPABASE_URL = window.AV_URL || (window.AURAVELLE_SUPABASE_CONFIG && window.AURAVELLE_SUPABASE_CONFIG.url) || 'https://ytootsedtphyixcjgzkh.supabase.co';
+    const SUPABASE_KEY = window.AV_KEY || (window.AURAVELLE_SUPABASE_CONFIG && window.AURAVELLE_SUPABASE_CONFIG.anonKey) || 'sb_publishable_1eJunedSTMZEQEEqENqKpA_lfxJ5MnJ';
+    const supabaseClient = (window.supabase && SUPABASE_URL) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+    const loginBtn = document.getElementById('loginBtn');
+    const authFormsView = document.getElementById('authFormsView');
+    const authProfileView = document.getElementById('authProfileView');
+    const authStatus = document.getElementById('authStatus');
+    const authHeading = document.getElementById('authHeading');
+    const loginFormEl = document.getElementById('loginForm');
+    const signupFormEl = document.getElementById('signupForm');
+    const DEFAULT_USER_ICON = loginBtn.innerHTML;
+
+    let currentSessionUser = null;
+    let pendingBookingTrip = null;
+    let cachedTrips = [];
+    let selectedTrip = null;
+
+    function escapeTripHtml(val) {
+      return String(val ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+    function todayIST() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); }
+    function formatTripDate(dateStr) {
+      if (!dateStr) return 'TBA';
+      const d = new Date(dateStr + 'T00:00:00');
+      return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+    }
+
+    function getCurrentUser() { return currentSessionUser; }
+
+    async function loadMyBookings() {
+      const box = document.getElementById('myBookingsList');
+      if (!box || !supabaseClient || !currentSessionUser) return;
+      const { data } = await supabaseClient
+        .from('trip_bookings')
+        .select('booking_reference,number_of_persons,status,created_at,upcoming_trips(destination,trip_date)')
+        .eq('user_id', currentSessionUser.id)
+        .order('created_at', { ascending: false });
+
+      if (!data || !data.length) {
+        box.innerHTML = '<div style="font-size:12.5px;color:var(--mist);text-align:center;">No trip bookings yet.</div>';
+        return;
+      }
+      box.innerHTML = `<div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);font-weight:600;margin-bottom:8px;">My Bookings</div>` +
+        data.map(b => `
+          <div class="my-booking-item">
+            <strong>${escapeTripHtml(b.booking_reference)}</strong> — ${escapeTripHtml(b.upcoming_trips?.destination || 'Trip')} (${escapeTripHtml(formatTripDate(b.upcoming_trips?.trip_date))})<br>
+            <span>${b.number_of_persons} Traveller(s) · Status: <strong style="text-transform:uppercase;">${escapeTripHtml(b.status)}</strong></span>
+          </div>`).join('');
+    }
+
+    function updateAuthUI() {
+      const user = getCurrentUser();
+      if (user && (user.name || user.email)) {
+        const displayName = user.name || user.email.split('@')[0];
+        const initial = displayName.trim().charAt(0).toUpperCase();
+        loginBtn.textContent = initial;
+        loginBtn.classList.add('logged-in');
+        loginBtn.title = `Signed in as ${displayName}`;
+        document.getElementById('authAvatar').textContent = initial;
+        document.getElementById('authUserName').textContent = displayName;
+        document.getElementById('authUserEmail').textContent = user.email || '';
+        const authUserPhone = document.getElementById('authUserPhone');
+        authUserPhone.textContent = user.phone || '';
+        authUserPhone.style.display = user.phone ? 'block' : 'none';
+        authFormsView.style.display = 'none';
+        authProfileView.style.display = 'block';
+        loadMyBookings();
+      } else {
+        loginBtn.innerHTML = DEFAULT_USER_ICON;
+        loginBtn.classList.remove('logged-in');
+        loginBtn.title = 'Login';
+        authFormsView.style.display = 'block';
+        authProfileView.style.display = 'none';
+      }
+    }
+
+    async function syncSessionFromSupabase(session) {
+      if (!session || !session.user) { currentSessionUser = null; updateAuthUI(); return null; }
+      const u = session.user, meta = u.user_metadata || {};
+      const { data: profile } = await supabaseClient.from('profiles').select('full_name,email,phone,active').eq('id', u.id).maybeSingle();
+      if (profile && profile.active === false) {
+        await supabaseClient.auth.signOut();
+        currentSessionUser = null;
+        updateAuthUI();
+        return null;
+      }
+      currentSessionUser = {
+        id: u.id,
+        name: (profile && profile.full_name) || meta.full_name || u.email.split('@')[0],
+        email: (profile && profile.email) || u.email,
+        phone: (profile && profile.phone) || meta.phone || ''
+      };
+      updateAuthUI();
+      return currentSessionUser;
+    }
+
+    function setAuthStatus(msg, ok) {
+      authStatus.textContent = msg;
+      authStatus.classList.toggle('show', Boolean(msg));
+      authStatus.classList.toggle('success', Boolean(ok));
+    }
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabSignup').classList.toggle('active', !isLogin);
+      loginFormEl.style.display = isLogin ? 'block' : 'none';
+      signupFormEl.style.display = isLogin ? 'none' : 'block';
+      authHeading.textContent = isLogin ? 'Welcome Back' : 'Create Account';
+      setAuthStatus('', false);
+    }
+    function openAuthModal() { setAuthStatus('', false); updateAuthUI(); openModal('modal-auth'); }
+    async function logoutUser() {
+      if (supabaseClient) await supabaseClient.auth.signOut();
+      currentSessionUser = null; updateAuthUI(); switchAuthTab('login');
+      loginFormEl.reset(); signupFormEl.reset(); closeModal('modal-auth');
+    }
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    loginFormEl.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      ['login-email-wrap', 'login-password-wrap'].forEach(clearFieldError);
+      setAuthStatus('', false);
+
+      const identifier = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+      const isPhone = /^\d{10}$/.test(identifier);
+      if (!isEmail && !isPhone) return showFieldError('login-email-wrap');
+      if (!password) return showFieldError('login-password-wrap');
+      if (!supabaseClient) return;
+
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true; btn.textContent = 'Logging in…';
+
+      let loginEmail = identifier.toLowerCase();
+      if (isPhone) {
+        const { data: resolved } = await supabaseClient.rpc('resolve_login_email', { p_identifier: identifier });
+        if (!resolved) {
+          btn.disabled = false; btn.textContent = 'Login';
+          return setAuthStatus('No active account found with this phone number.', false);
+        }
+        loginEmail = resolved;
+      }
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email: loginEmail, password });
+      btn.disabled = false; btn.textContent = 'Login';
+      if (error) return setAuthStatus(error.message || 'Invalid credentials.', false);
+
+      // Record explicit login event (only on login, never on page refresh)
+      await supabaseClient.rpc('record_login', { p_event_type: 'login' });
+      const user = await syncSessionFromSupabase(data.session);
+      if (!user) return setAuthStatus('This account has been deactivated.', false);
+
+      loginFormEl.reset();
+      closeModal('modal-auth');
+      if (pendingBookingTrip) {
+        const t = pendingBookingTrip; pendingBookingTrip = null; openTripBooking(t);
+      }
+    });
+
+    const signupPhoneInput = document.getElementById('signup-phone');
+    signupPhoneInput.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 10); clearFieldError('signup-phone-wrap'); });
+
+    signupFormEl.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      ['signup-name-wrap', 'signup-phone-wrap', 'signup-email-wrap', 'signup-password-wrap'].forEach(clearFieldError);
+      setAuthStatus('', false);
+
+      const name = document.getElementById('signup-name').value.trim();
+      const phone = signupPhoneInput.value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const password = document.getElementById('signup-password').value;
+      let valid = true;
+      if (!name) { showFieldError('signup-name-wrap'); valid = false; }
+      if (!/^\d{10}$/.test(phone)) { showFieldError('signup-phone-wrap'); valid = false; }
+      if (!/^[^\s@]+@gmail\.com$/i.test(email)) { showFieldError('signup-email-wrap'); valid = false; }
+      if (password.length < 6) { showFieldError('signup-password-wrap'); valid = false; }
+      if (!valid || !supabaseClient) return;
+
+      const btn = document.getElementById('signupSubmitBtn');
+      btn.disabled = true; btn.textContent = 'Creating Account…';
+      const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { full_name: name, phone } } });
+      btn.disabled = false; btn.textContent = 'Create Account';
+
+      if (error) return setAuthStatus(error.message || 'Could not create account.', false);
+      if (data.session) {
+        await supabaseClient.rpc('record_login', { p_event_type: 'signup' });
+        await syncSessionFromSupabase(data.session);
+        signupFormEl.reset();
+        closeModal('modal-auth');
+        if (pendingBookingTrip) { const t = pendingBookingTrip; pendingBookingTrip = null; openTripBooking(t); }
+      } else {
+        signupFormEl.reset();
+        setAuthStatus('Account created! Please confirm your email, then login.', true);
+      }
+    });
+
+    // Welcome Popup & Site Settings
+    const DEFAULT_POPUP = {
+      heading: 'YOUR NEXT ADVENTURE IS JUST A BOOKING AWAY!',
+      description: 'Mountains are waiting, journeys are calling, and unforgettable memories are yet to be made.',
+      sub_description: "Explore our upcoming Himalayan trips, choose your preferred dates, discover detailed itineraries and reserve your seats before they're gone!",
+      secondary_text: 'Your next story begins with a journey.',
+      highlights: ['🏔 Explore Upcoming Himalayan Trips', '📅 Choose Your Preferred Travel Dates', '🎒 Check Available Seats & Book Your Adventure'],
+      button_text: 'EXPLORE TRIPS & REGISTER NOW →',
+      background_image: 'chandrashila-top-view.jpg',
+      popup_enabled: true,
+      floating_button_enabled: true
+    };
+    let popupSettings = { ...DEFAULT_POPUP };
+    const welcomeOverlay = document.getElementById('welcomePopupOverlay');
+    const welcomeCard = document.getElementById('welcomePopupCard');
+    const tripsFloatBtn = document.getElementById('tripsFloatBtn');
+
+    function applyPopupSettings(cfg) {
+      popupSettings = { ...DEFAULT_POPUP, ...(cfg || {}) };
+      const hi = Array.isArray(popupSettings.highlights) ? popupSettings.highlights : DEFAULT_POPUP.highlights;
+      document.getElementById('wpHeading').textContent = popupSettings.heading;
+      document.getElementById('wpDescription').textContent = popupSettings.description;
+      document.getElementById('wpSubDescription').textContent = popupSettings.sub_description || '';
+      document.getElementById('wpHighlight1').textContent = hi[0] || '';
+      document.getElementById('wpHighlight2').textContent = hi[1] || '';
+      document.getElementById('wpHighlight3').textContent = hi[2] || '';
+      document.getElementById('wpCtaBtn').textContent = popupSettings.button_text || DEFAULT_POPUP.button_text;
+      document.getElementById('wpSecondaryText').textContent = popupSettings.secondary_text || '';
+      welcomeCard.style.backgroundImage = `url("${(popupSettings.background_image || '').trim() || 'chandrashila-top-view.jpg'}")`;
+    }
+
+    function applySiteSettings(s) {
+      if (!s) return;
+      document.querySelectorAll('.brand-text .n1, .footer-brand .n1').forEach(el => el.textContent = s.business_name);
+      document.querySelectorAll('.brand-text .n2, .footer-brand .n2').forEach(el => el.textContent = s.tagline);
+      activeWhatsappNumber = String(s.whatsapp_number || '916397240414').replace(/\D/g, '') || '916397240414';
+      document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
+        a.href = a.href.replace(/https:\/\/wa\.me\/\d+/, 'https://wa.me/' + activeWhatsappNumber);
+      });
+      if (s.phone) {
+        document.getElementById('contactPhoneLink').textContent = s.phone;
+        document.getElementById('footerWaLink').textContent = 'WhatsApp: ' + s.phone;
+      }
+      if (s.email) {
+        ['contactEmailLink', 'footerEmailLink'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.href = 'mailto:' + s.email; el.textContent = s.email; }
+        });
+      }
+      if (s.location) document.getElementById('contactLocation').textContent = s.location;
+      if (s.website_info) document.getElementById('footerWebsiteInfo').textContent = s.website_info;
+      if (s.instagram_url) {
+        document.getElementById('floatIgLink').href = s.instagram_url;
+        document.getElementById('footerIgLink').href = s.instagram_url;
+      }
+    }
+
+    function openWelcomePopup() { welcomeOverlay.classList.add('open'); tripsFloatBtn.classList.add('hidden'); document.body.style.overflow = 'hidden'; }
+    function closeWelcomePopup() {
+      welcomeOverlay.classList.remove('open'); document.body.style.overflow = '';
+      tripsFloatBtn.classList.toggle('hidden', popupSettings.floating_button_enabled === false);
+    }
+    document.getElementById('welcomeCloseBtn').addEventListener('click', closeWelcomePopup);
+    welcomeOverlay.addEventListener('click', e => { if (e.target === welcomeOverlay) closeWelcomePopup(); });
+    tripsFloatBtn.addEventListener('click', openWelcomePopup);
+    document.getElementById('wpCtaBtn').addEventListener('click', () => {
+      closeWelcomePopup();
+      openModal('modal-upcoming-trips');
+      fetchAndRenderUpcomingTrips();
+    });
+
+    // Live Trips Rendering (both inline section & modal)
+    function buildTripsCardsGrid(trips) {
+      const grid = document.createElement('div');
+      grid.className = 'trips-cards-grid';
+      trips.slice(0, 3).forEach(trip => {
+        const cap = Number(trip.total_capacity) || 0;
+        const reg = Number(trip.registered_count) || 0;
+        const rem = Math.max(0, cap - reg);
+        const pillClass = rem === 0 ? 'soldout' : (rem <= 5 ? 'low' : '');
+        const pillText = rem === 0 ? 'Sold Out' : `${rem} Seat${rem === 1 ? '' : 's'} Left!`;
+        const card = document.createElement('div');
+        card.className = 'trip-reg-card';
+        card.innerHTML = `
+          <h4>${escapeTripHtml(trip.destination)}</h4>
+          <div class="trip-meta">
+            <span><strong>Date:</strong> ${escapeTripHtml(formatTripDate(trip.trip_date))}</span>
+            <span><strong>Duration:</strong> ${Number(trip.duration_days) || 3} Day(s)</span>
+            <span><strong>Registered:</strong> ${reg} / ${cap} Persons</span>
+          </div>
+          <span class="trip-seats-pill ${pillClass}">${pillText}</span>
+          <div class="trip-reg-actions">
+            <button type="button" class="btn btn-outline" style="color:var(--navy);border-color:var(--line);" data-itin>View Itinerary</button>
+            <button type="button" class="btn btn-gold" data-book ${rem === 0 ? 'disabled style="opacity:.5;cursor:not-allowed;"' : ''}>${rem === 0 ? 'Fully Booked' : 'Book Now'}</button>
+          </div>`;
+        card.querySelector('[data-itin]').onclick = () => openTripItinerary(trip);
+        if (rem > 0) card.querySelector('[data-book]').onclick = () => openTripBooking(trip);
+        grid.appendChild(card);
+      });
+      return grid;
+    }
+
+    async function fetchAndRenderUpcomingTrips() {
+      const modalWrap = document.getElementById('upcomingTripsContainer');
+      const inlineWrap = document.getElementById('liveTripsSection');
+      if (!supabaseClient) return;
+
+      const { data, error } = await supabaseClient
+        .from('upcoming_trips')
+        .select('*')
+        .eq('is_active', true)
+        .gte('trip_date', todayIST())
+        .order('trip_date', { ascending: true })
+        .limit(3);
+
+      cachedTrips = data || [];
+      if (error) {
+        const msg = `<div class="trips-state-box">Could not load trips: ${escapeTripHtml(error.message)}</div>`;
+        modalWrap.innerHTML = msg;
+        if (inlineWrap) inlineWrap.innerHTML = msg;
+        return;
+      }
+      if (!cachedTrips.length) {
+        const empty = `<div class="trips-state-box">No upcoming trips are open right now. Please check back soon or message us on WhatsApp!</div>`;
+        modalWrap.innerHTML = empty;
+        if (inlineWrap) inlineWrap.innerHTML = empty;
+        return;
+      }
+
+      modalWrap.innerHTML = '';
+      modalWrap.appendChild(buildTripsCardsGrid(cachedTrips));
+      if (inlineWrap) {
+        inlineWrap.innerHTML = '';
+        inlineWrap.appendChild(buildTripsCardsGrid(cachedTrips));
+      }
+    }
+
+    async function renderRecentJourneys() {
+      const wrap = document.getElementById('recentJourneysGrid');
+      if (!wrap || !supabaseClient) return;
+      const { data } = await supabaseClient
+        .from('travel_stories')
+        .select('*')
+        .eq('is_published', true)
+        .order('travel_date', { ascending: false });
+
+      if (!data || !data.length) {
+        wrap.innerHTML = `<div class="trips-state-box" style="grid-column:1/-1;">Recent travel stories will appear here once published from the Admin Panel.</div>`;
+        return;
+      }
+      wrap.innerHTML = data.map(s => `
+        <div class="pkg-card">
+          <div class="pkg-img" style="cursor:pointer" onclick="openLightbox('${escapeTripHtml(s.cover_image || 'char_dham.jpg')}')">
+            <span class="pkg-tag">${escapeTripHtml(formatTripDate(s.travel_date))}</span>
+            <img src="${escapeTripHtml(s.cover_image || 'char_dham.jpg')}" alt="${escapeTripHtml(s.title)}">
+          </div>
+          <div class="pkg-body">
+            <h3>${escapeTripHtml(s.title)}</h3>
+            <div class="pkg-dur">${escapeTripHtml(s.location)}</div>
+            <p style="font-size:13.5px;color:var(--mist);margin:0 0 12px;">${escapeTripHtml(s.description)}</p>
+            ${(s.gallery_images && s.gallery_images.length) ? `
+              <div class="pkg-sub-images">
+                ${s.gallery_images.slice(0, 3).map(img => `<img src="${escapeTripHtml(img)}" style="cursor:pointer" onclick="openLightbox('${escapeTripHtml(img)}')">`).join('')}
+              </div>` : ''}
+          </div>
+        </div>`).join('');
+    }
+
+    function openTripItinerary(trip) {
+      selectedTrip = trip;
+      document.getElementById('itinDestination').textContent = trip.destination;
+      document.getElementById('itinDate').textContent = `Travel Date: ${formatTripDate(trip.trip_date)} · ${trip.duration_days || 3} Day(s)`;
+
+      const days = Array.isArray(trip.itinerary) ? trip.itinerary : [];
+      document.getElementById('itinDaysList').innerHTML = days.length
+        ? days.map((d, idx) => typeof d === 'string'
+            ? `<div class="itinerary-day-item"><strong>Day ${idx + 1}</strong><span style="font-size:13.5px;color:var(--mist);">${escapeTripHtml(d || 'Details TBA')}</span></div>`
+            : `<div class="itinerary-day-item"><strong>Day ${escapeTripHtml(d.day ?? idx + 1)}${d.title ? ': ' + escapeTripHtml(d.title) : ''}</strong><span style="font-size:13.5px;color:var(--mist);">${escapeTripHtml(d.details || '')}</span></div>`
+          ).join('')
+        : `<p style="color:var(--mist);font-size:14px;">Detailed itinerary will be updated soon.</p>`;
+
+      const facs = typeof trip.facilities === 'string'
+        ? trip.facilities.split(/[\n,]+/).map(x => x.trim()).filter(Boolean)
+        : (Array.isArray(trip.facilities) ? trip.facilities : []);
+      document.getElementById('itinFacilities').innerHTML = facs.length
+        ? facs.map(f => `<span>${escapeTripHtml(f)}</span>`).join('')
+        : `<span>Details shared upon confirmation</span>`;
+
+      const rem = Math.max(0, Number(trip.total_capacity) - Number(trip.registered_count));
+      const btn = document.getElementById('itinBookBtn');
+      btn.disabled = rem === 0;
+      btn.textContent = rem === 0 ? 'Fully Booked' : 'Book Now';
+
+      closeModal('modal-upcoming-trips');
+      openModal('modal-trip-itinerary');
+    }
+
+    document.getElementById('itinBackBtn').addEventListener('click', () => { closeModal('modal-trip-itinerary'); openModal('modal-upcoming-trips'); });
+    document.getElementById('itinBookBtn').addEventListener('click', () => { if (selectedTrip) { closeModal('modal-trip-itinerary'); openTripBooking(selectedTrip); } });
+
+    function renderExtraTravellerFields(count) {
+      const wrap = document.getElementById('extraTravellersWrap');
+      if (count <= 1) { wrap.innerHTML = ''; return; }
+      let html = `<p style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);font-weight:600;margin:0 0 8px;">Additional Traveller Details</p>`;
+      for (let i = 2; i <= count; i++) {
+        html += `<div class="extra-traveller-row"><input type="text" class="extra-t-name" placeholder="Traveller ${i} Full Name" required><input type="number" class="extra-t-age" placeholder="Age" min="1" max="120" required></div>`;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function openTripBooking(trip) {
+      const user = getCurrentUser();
+      if (!user) {
+        pendingBookingTrip = trip;
+        closeModal('modal-upcoming-trips'); closeModal('modal-trip-itinerary');
+        switchAuthTab('login');
+        setAuthStatus('Please login or sign up first to book your trip.', false);
+        openModal('modal-auth');
+        return;
+      }
+
+      selectedTrip = trip;
+      const rem = Math.max(0, Number(trip.total_capacity) - Number(trip.registered_count));
+      document.getElementById('bookingFormView').style.display = 'block';
+      document.getElementById('bookingConfirmView').style.display = 'none';
+      document.getElementById('bookingStatus').className = 'auth-status';
+      document.getElementById('tripBookingForm').reset();
+      document.getElementById('bk-name').value = user.name || '';
+      document.getElementById('bk-mobile').value = user.phone || '';
+      document.getElementById('bk-email').value = user.email || '';
+      document.getElementById('bookTripTitle').textContent = trip.destination;
+      document.getElementById('bookTripMeta').textContent = `Date: ${formatTripDate(trip.trip_date)} · ${rem} Seat${rem === 1 ? '' : 's'} Remaining`;
+      const countInput = document.getElementById('bk-count');
+      countInput.max = String(rem); countInput.value = '1';
+      renderExtraTravellerFields(1);
+      ['bk-name-wrap', 'bk-mobile-wrap', 'bk-email-wrap', 'bk-count-wrap'].forEach(clearFieldError);
+      closeModal('modal-upcoming-trips');
+      openModal('modal-trip-booking');
+    }
+
+    document.getElementById('bk-mobile').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 10); clearFieldError('bk-mobile-wrap'); });
+    document.getElementById('bk-count').addEventListener('input', function () {
+      const rem = selectedTrip ? Math.max(1, Number(selectedTrip.total_capacity) - Number(selectedTrip.registered_count)) : 10;
+      let val = parseInt(this.value, 10);
+      if (isNaN(val) || val < 1) val = 1;
+      if (val > rem) val = rem;
+      renderExtraTravellerFields(val);
+      clearFieldError('bk-count-wrap');
+    });
+    document.getElementById('bkBackBtn').addEventListener('click', () => { closeModal('modal-trip-booking'); openModal('modal-upcoming-trips'); });
+    document.getElementById('confirmDoneBtn').addEventListener('click', async () => {
+      closeModal('modal-trip-booking');
+      await fetchAndRenderUpcomingTrips();
+      openModal('modal-upcoming-trips');
+    });
+
+    document.getElementById('tripBookingForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!selectedTrip || !supabaseClient) return;
+      ['bk-name-wrap', 'bk-mobile-wrap', 'bk-email-wrap', 'bk-count-wrap'].forEach(clearFieldError);
+      const bkStatus = document.getElementById('bookingStatus');
+      bkStatus.className = 'auth-status';
+
+      const fullName = document.getElementById('bk-name').value.trim();
+      const mobile = document.getElementById('bk-mobile').value.trim();
+      const email = document.getElementById('bk-email').value.trim().toLowerCase();
+      const count = parseInt(document.getElementById('bk-count').value, 10);
+      const rem = Math.max(0, Number(selectedTrip.total_capacity) - Number(selectedTrip.registered_count));
+
+      let ok = true;
+      if (!fullName) { showFieldError('bk-name-wrap'); ok = false; }
+      if (!/^\d{10}$/.test(mobile)) { showFieldError('bk-mobile-wrap'); ok = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFieldError('bk-email-wrap'); ok = false; }
+      if (isNaN(count) || count < 1 || count > rem) {
+        document.getElementById('bk-count-error').textContent = `Please enter between 1 and ${rem} traveller(s).`;
+        showFieldError('bk-count-wrap'); ok = false;
+      }
+      if (!ok) return;
+
+      const travellerDetails = [];
+      const extraNames = document.querySelectorAll('.extra-t-name');
+      const extraAges = document.querySelectorAll('.extra-t-age');
+      for (let i = 0; i < extraNames.length; i++) {
+        const tName = extraNames[i].value.trim(), tAge = parseInt(extraAges[i].value, 10);
+        if (!tName || isNaN(tAge) || tAge < 1) {
+          bkStatus.textContent = `Please complete name and age for Traveller ${i + 2}.`;
+          bkStatus.className = 'auth-status show';
+          return;
+        }
+        travellerDetails.push({ name: tName, age: tAge });
+      }
+
+      const submitBtn = document.getElementById('bkSubmitBtn');
+      submitBtn.disabled = true; submitBtn.textContent = 'Submitting…';
+
+      const { data, error } = await supabaseClient.rpc('create_trip_booking', {
+        p_trip_id: selectedTrip.id,
+        p_full_name: fullName,
+        p_mobile: mobile,
+        p_email: email,
+        p_travellers_count: count,
+        p_traveller_details: travellerDetails
+      });
+
+      submitBtn.disabled = false; submitBtn.textContent = 'Confirm Booking';
+      if (error) { bkStatus.textContent = error.message || 'Booking failed.'; bkStatus.className = 'auth-status show'; return; }
+
+      document.getElementById('confirmRef').textContent = data.booking_reference;
+      document.getElementById('confirmSummary').textContent =
+        `${data.travellers_count} seat(s) reserved for ${data.destination} on ${formatTripDate(data.travel_date)}. Remaining seats: ${data.remaining_seats} / ${data.total_capacity}.`;
+      document.getElementById('bookingFormView').style.display = 'none';
+      document.getElementById('bookingConfirmView').style.display = 'block';
+      fetchAndRenderUpcomingTrips();
+      loadMyBookings();
+    });
+
+    async function initApp() {
+      if (supabaseClient) {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        await syncSessionFromSupabase(session);
+        supabaseClient.auth.onAuthStateChange((_ev, newSession) => syncSessionFromSupabase(newSession));
+
+        const [{ data: pop }, { data: site }] = await Promise.all([
+          supabaseClient.from('popup_settings').select('*').eq('id', 1).maybeSingle(),
+          supabaseClient.from('site_settings').select('*').eq('id', 1).maybeSingle()
+        ]);
+        applyPopupSettings(pop || DEFAULT_POPUP);
+        applySiteSettings(site);
+        fetchAndRenderUpcomingTrips();
+        renderRecentJourneys();
+      } else {
+        applyPopupSettings(DEFAULT_POPUP);
+      }
+
+      if (popupSettings.popup_enabled !== false) {
+        openWelcomePopup();
+      } else if (popupSettings.floating_button_enabled !== false) {
+        tripsFloatBtn.classList.remove('hidden');
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+
+</html>
