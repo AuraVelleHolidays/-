@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aura Velle Holidays | Travel Beyond Destinations</title>
   <meta name="description"
     content="Aura Velle Holidays — handcrafted Char Dham Yatra, Do Dham Yatra, Deoria Tall & Tungnath Treks, and Nainital Gateway packages across Uttarakhand.">
@@ -828,18 +830,6 @@
     </div>
   </section>
 
-  <!-- LIVE RECENT JOURNEYS (EDITABLE FROM ADMIN PANEL) -->
-  <section class="packages" id="recent-journeys" style="background:var(--ivory);">
-    <div class="section-head reveal">
-      <span class="eyebrow">Recent Travel Stories</span>
-      <h2>Recent Journeys</h2>
-      <p>Highlights and photographs from our recently completed Himalayan expeditions.</p>
-    </div>
-    <div id="recentJourneysGrid" class="pkg-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
-      <div class="trips-state-box" style="grid-column:1/-1;">Loading recent travel stories…</div>
-    </div>
-  </section>
-
   <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
@@ -958,7 +948,6 @@
         <ul>
           <li><a href="#upcoming-trips">Book Now</a></li>
           <li><a href="#packages">Packages</a></li>
-          <li><a href="#recent-journeys">Recent Journeys</a></li>
           <li><a href="#reels">Reels</a></li>
         </ul>
       </div>
@@ -1299,7 +1288,15 @@
     // ================= SUPABASE INTEGRATION =================
     const SUPABASE_URL = window.AV_URL || (window.AURAVELLE_SUPABASE_CONFIG && window.AURAVELLE_SUPABASE_CONFIG.url) || 'https://ytootsedtphyixcjgzkh.supabase.co';
     const SUPABASE_KEY = window.AV_KEY || (window.AURAVELLE_SUPABASE_CONFIG && window.AURAVELLE_SUPABASE_CONFIG.anonKey) || 'sb_publishable_1eJunedSTMZEQEEqENqKpA_lfxJ5MnJ';
-    const supabaseClient = (window.supabase && SUPABASE_URL) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+    const supabaseClient = (window.supabase && SUPABASE_URL)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: {
+            storageKey: 'auravelle-customer-auth',
+            persistSession: false,
+            autoRefreshToken: false
+          }
+        })
+      : null;
 
     const loginBtn = document.getElementById('loginBtn');
     const authFormsView = document.getElementById('authFormsView');
@@ -1327,15 +1324,34 @@
 
     function getCurrentUser() { return currentSessionUser; }
 
+    let userBookedTripIds = new Set();
+
     async function loadMyBookings() {
       const box = document.getElementById('myBookingsList');
-      if (!box || !supabaseClient || !currentSessionUser) return;
+      if (!supabaseClient || !currentSessionUser) {
+        userBookedTripIds = new Set();
+        return;
+      }
       const { data } = await supabaseClient
         .from('trip_bookings')
-        .select('booking_reference,number_of_persons,status,created_at,upcoming_trips(destination,trip_date)')
+        .select('trip_id,booking_reference,number_of_persons,status,created_at,upcoming_trips(destination,trip_date)')
         .eq('user_id', currentSessionUser.id)
         .order('created_at', { ascending: false });
 
+      userBookedTripIds = new Set(
+        (data || [])
+          .filter(b => b.trip_id && String(b.status || '').toLowerCase() !== 'cancelled')
+          .map(b => b.trip_id)
+      );
+
+      if (cachedTrips.length) {
+        const modalWrap = document.getElementById('upcomingTripsContainer');
+        const inlineWrap = document.getElementById('liveTripsSection');
+        if (modalWrap) { modalWrap.innerHTML = ''; modalWrap.appendChild(buildTripsCardsGrid(cachedTrips)); }
+        if (inlineWrap) { inlineWrap.innerHTML = ''; inlineWrap.appendChild(buildTripsCardsGrid(cachedTrips)); }
+      }
+
+      if (!box) return;
       if (!data || !data.length) {
         box.innerHTML = '<div style="font-size:12.5px;color:var(--mist);text-align:center;">No trip bookings yet.</div>';
         return;
@@ -1411,7 +1427,13 @@
     function openAuthModal() { setAuthStatus('', false); updateAuthUI(); openModal('modal-auth'); }
     async function logoutUser() {
       if (supabaseClient) await supabaseClient.auth.signOut();
-      currentSessionUser = null; updateAuthUI(); switchAuthTab('login');
+      currentSessionUser = null; userBookedTripIds = new Set(); updateAuthUI(); switchAuthTab('login');
+      if (cachedTrips.length) {
+        const modalWrap = document.getElementById('upcomingTripsContainer');
+        const inlineWrap = document.getElementById('liveTripsSection');
+        if (modalWrap) { modalWrap.innerHTML = ''; modalWrap.appendChild(buildTripsCardsGrid(cachedTrips)); }
+        if (inlineWrap) { inlineWrap.innerHTML = ''; inlineWrap.appendChild(buildTripsCardsGrid(cachedTrips)); }
+      }
       loginFormEl.reset(); signupFormEl.reset(); closeModal('modal-auth');
     }
     function togglePasswordVisibility(inputId, btn) {
@@ -1419,10 +1441,18 @@
       input.type = input.type === 'password' ? 'text' : 'password';
     }
 
+    let custFailedLogins = 0;
+    let custLoginLockedUntil = 0;
+
     loginFormEl.addEventListener('submit', async function (e) {
       e.preventDefault();
       ['login-email-wrap', 'login-password-wrap'].forEach(clearFieldError);
       setAuthStatus('', false);
+
+      if (Date.now() < custLoginLockedUntil) {
+        const secs = Math.ceil((custLoginLockedUntil - Date.now()) / 1000);
+        return setAuthStatus(`Too many failed attempts. Please wait ${secs}s and try again.`, false);
+      }
 
       const identifier = document.getElementById('login-email').value.trim();
       const password = document.getElementById('login-password').value;
@@ -1447,7 +1477,15 @@
 
       const { data, error } = await supabaseClient.auth.signInWithPassword({ email: loginEmail, password });
       btn.disabled = false; btn.textContent = 'Login';
-      if (error) return setAuthStatus(error.message || 'Invalid credentials.', false);
+      if (error) {
+        custFailedLogins += 1;
+        if (custFailedLogins >= 5) {
+          custLoginLockedUntil = Date.now() + 30000;
+          custFailedLogins = 0;
+        }
+        return setAuthStatus(error.message || 'Invalid credentials.', false);
+      }
+      custFailedLogins = 0;
 
       // Record explicit login event (only on login, never on page refresh)
       await supabaseClient.rpc('record_login', { p_event_type: 'login' });
@@ -1577,8 +1615,11 @@
         const cap = Number(trip.total_capacity) || 0;
         const reg = Number(trip.registered_count) || 0;
         const rem = Math.max(0, cap - reg);
+        const alreadyBooked = Boolean(currentSessionUser && userBookedTripIds.has(trip.id));
         const pillClass = rem === 0 ? 'soldout' : (rem <= 5 ? 'low' : '');
         const pillText = rem === 0 ? 'Sold Out' : `${rem} Seat${rem === 1 ? '' : 's'} Left!`;
+        const bookDisabled = alreadyBooked || rem === 0;
+        const bookLabel = alreadyBooked ? 'Already Booked' : (rem === 0 ? 'Fully Booked' : 'Book Now');
         const card = document.createElement('div');
         card.className = 'trip-reg-card';
         card.innerHTML = `
@@ -1589,12 +1630,13 @@
             <span><strong>Registered:</strong> ${reg} / ${cap} Persons</span>
           </div>
           <span class="trip-seats-pill ${pillClass}">${pillText}</span>
+          ${alreadyBooked ? `<span style="font-size:12px;color:#166534;font-weight:600;">✓ You have already booked this trip.</span>` : ''}
           <div class="trip-reg-actions">
             <button type="button" class="btn btn-outline" style="color:var(--navy);border-color:var(--line);" data-itin>View Itinerary</button>
-            <button type="button" class="btn btn-gold" data-book ${rem === 0 ? 'disabled style="opacity:.5;cursor:not-allowed;"' : ''}>${rem === 0 ? 'Fully Booked' : 'Book Now'}</button>
+            <button type="button" class="btn btn-gold" data-book ${bookDisabled ? 'disabled style="opacity:.55;cursor:not-allowed;"' : ''}>${bookLabel}</button>
           </div>`;
         card.querySelector('[data-itin]').onclick = () => openTripItinerary(trip);
-        if (rem > 0) card.querySelector('[data-book]').onclick = () => openTripBooking(trip);
+        if (!bookDisabled) card.querySelector('[data-book]').onclick = () => openTripBooking(trip);
         grid.appendChild(card);
       });
       return grid;
@@ -1607,7 +1649,7 @@
 
       const { data, error } = await supabaseClient
         .from('upcoming_trips')
-        .select('*')
+        .select('id,destination,trip_date,duration_days,total_capacity,registered_count,itinerary,facilities,is_active')
         .eq('is_active', true)
         .gte('trip_date', todayIST())
         .order('trip_date', { ascending: true })
@@ -1635,37 +1677,6 @@
       }
     }
 
-    async function renderRecentJourneys() {
-      const wrap = document.getElementById('recentJourneysGrid');
-      if (!wrap || !supabaseClient) return;
-      const { data } = await supabaseClient
-        .from('travel_stories')
-        .select('*')
-        .eq('is_published', true)
-        .order('travel_date', { ascending: false });
-
-      if (!data || !data.length) {
-        wrap.innerHTML = `<div class="trips-state-box" style="grid-column:1/-1;">Recent travel stories will appear here once published from the Admin Panel.</div>`;
-        return;
-      }
-      wrap.innerHTML = data.map(s => `
-        <div class="pkg-card">
-          <div class="pkg-img" style="cursor:pointer" onclick="openLightbox('${escapeTripHtml(s.cover_image || 'char_dham.jpg')}')">
-            <span class="pkg-tag">${escapeTripHtml(formatTripDate(s.travel_date))}</span>
-            <img src="${escapeTripHtml(s.cover_image || 'char_dham.jpg')}" alt="${escapeTripHtml(s.title)}">
-          </div>
-          <div class="pkg-body">
-            <h3>${escapeTripHtml(s.title)}</h3>
-            <div class="pkg-dur">${escapeTripHtml(s.location)}</div>
-            <p style="font-size:13.5px;color:var(--mist);margin:0 0 12px;">${escapeTripHtml(s.description)}</p>
-            ${(s.gallery_images && s.gallery_images.length) ? `
-              <div class="pkg-sub-images">
-                ${s.gallery_images.slice(0, 3).map(img => `<img src="${escapeTripHtml(img)}" style="cursor:pointer" onclick="openLightbox('${escapeTripHtml(img)}')">`).join('')}
-              </div>` : ''}
-          </div>
-        </div>`).join('');
-    }
-
     function openTripItinerary(trip) {
       selectedTrip = trip;
       document.getElementById('itinDestination').textContent = trip.destination;
@@ -1687,9 +1698,10 @@
         : `<span>Details shared upon confirmation</span>`;
 
       const rem = Math.max(0, Number(trip.total_capacity) - Number(trip.registered_count));
+      const alreadyBooked = Boolean(currentSessionUser && userBookedTripIds.has(trip.id));
       const btn = document.getElementById('itinBookBtn');
-      btn.disabled = rem === 0;
-      btn.textContent = rem === 0 ? 'Fully Booked' : 'Book Now';
+      btn.disabled = alreadyBooked || rem === 0;
+      btn.textContent = alreadyBooked ? 'Already Booked' : (rem === 0 ? 'Fully Booked' : 'Book Now');
 
       closeModal('modal-upcoming-trips');
       openModal('modal-trip-itinerary');
@@ -1716,6 +1728,11 @@
         switchAuthTab('login');
         setAuthStatus('Please login or sign up first to book your trip.', false);
         openModal('modal-auth');
+        return;
+      }
+
+      if (userBookedTripIds.has(trip.id)) {
+        alert('You have already booked this trip. Only one booking per trip is allowed per account (you can include multiple travellers in a single booking).');
         return;
       }
 
@@ -1757,6 +1774,12 @@
     document.getElementById('tripBookingForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       if (!selectedTrip || !supabaseClient) return;
+      if (userBookedTripIds.has(selectedTrip.id)) {
+        const bkStatusDup = document.getElementById('bookingStatus');
+        bkStatusDup.textContent = 'You have already booked this trip. Only one booking per trip is allowed per account.';
+        bkStatusDup.className = 'auth-status show';
+        return;
+      }
       ['bk-name-wrap', 'bk-mobile-wrap', 'bk-email-wrap', 'bk-count-wrap'].forEach(clearFieldError);
       const bkStatus = document.getElementById('bookingStatus');
       bkStatus.className = 'auth-status';
@@ -1805,6 +1828,7 @@
       submitBtn.disabled = false; submitBtn.textContent = 'Confirm Booking';
       if (error) { bkStatus.textContent = error.message || 'Booking failed.'; bkStatus.className = 'auth-status show'; return; }
 
+      userBookedTripIds.add(selectedTrip.id);
       document.getElementById('confirmRef').textContent = data.booking_reference;
       document.getElementById('confirmSummary').textContent =
         `${data.travellers_count} seat(s) reserved for ${data.destination} on ${formatTripDate(data.travel_date)}. Remaining seats: ${data.remaining_seats} / ${data.total_capacity}.`;
@@ -1815,19 +1839,19 @@
     });
 
     async function initApp() {
-      if (supabaseClient) {
-        const { data: { session } } = await supabaseClient.auth.getSession();
-        await syncSessionFromSupabase(session);
-        supabaseClient.auth.onAuthStateChange((_ev, newSession) => syncSessionFromSupabase(newSession));
+      // Always start fresh (logged out) on customer website load
+      currentSessionUser = null;
+      userBookedTripIds = new Set();
+      updateAuthUI();
 
+      if (supabaseClient) {
         const [{ data: pop }, { data: site }] = await Promise.all([
-          supabaseClient.from('popup_settings').select('*').eq('id', 1).maybeSingle(),
-          supabaseClient.from('site_settings').select('*').eq('id', 1).maybeSingle()
+          supabaseClient.from('popup_settings').select('heading,description,sub_description,secondary_text,highlights,button_text,background_image,popup_enabled,floating_button_enabled').eq('id', 1).maybeSingle(),
+          supabaseClient.from('site_settings').select('business_name,tagline,whatsapp_number,phone,email,location,website_info,instagram_url').eq('id', 1).maybeSingle()
         ]);
         applyPopupSettings(pop || DEFAULT_POPUP);
         applySiteSettings(site);
         fetchAndRenderUpcomingTrips();
-        renderRecentJourneys();
       } else {
         applyPopupSettings(DEFAULT_POPUP);
       }
